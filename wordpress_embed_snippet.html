@@ -1,0 +1,1313 @@
+<div id="bcc-wp-embed-wrapper" class="bcc-wp-embed">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    #bcc-wp-embed-wrapper {
+      --bcc-black: #000000;
+      --bcc-white: #FFFFFF;
+      --bcc-cream: #F2EDE8;
+      --bcc-cream-dark: #E5DDD4;
+      --bcc-red: #E94C21;
+      --bcc-red-hover: #C93D16;
+      --bcc-green: #5D8D3A;
+      --bcc-ink: #141414;
+      --bcc-muted: #525252;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bcc-white);
+      color: var(--bcc-black);
+      border: 2px solid var(--bcc-black);
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    #bcc-wp-embed-wrapper *,
+    #bcc-wp-embed-wrapper *::before,
+    #bcc-wp-embed-wrapper *::after {
+      box-sizing: border-box;
+    }
+
+    #bcc-wp-embed-wrapper.bcc-hide-masthead .bcc-top-masthead {
+      display: none !important;
+    }
+
+    .bcc-wp-helper-bar {
+      background-color: var(--bcc-cream-dark);
+      color: var(--bcc-black);
+      border-bottom: 2px solid var(--bcc-black);
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .bcc-wp-toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .bcc-wp-toggle-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--bcc-red);
+      cursor: pointer;
+    }
+
+    .bcc-top-masthead {
+      background-color: var(--bcc-black);
+      color: var(--bcc-white);
+      border-bottom: 2px solid var(--bcc-black);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .bcc-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .bcc-container {
+        padding: 0 24px;
+      }
+    }
+
+    .bcc-masthead-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .bcc-brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--bcc-white);
+    }
+
+    .bcc-brand-mark {
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--bcc-white);
+      background-color: var(--bcc-black);
+      color: var(--bcc-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .bcc-brand-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+
+    .bcc-btn {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 8px 14px;
+      border: 2px solid var(--bcc-black);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bcc-btn-cream {
+      background-color: var(--bcc-cream);
+      color: var(--bcc-black);
+      border-color: var(--bcc-white);
+    }
+
+    .bcc-btn-cream:hover {
+      background-color: var(--bcc-white);
+    }
+
+    .bcc-btn-red {
+      background-color: var(--bcc-red);
+      color: var(--bcc-white);
+      border-color: var(--bcc-red);
+    }
+
+    .bcc-btn-red:hover {
+      background-color: var(--bcc-red-hover);
+      border-color: var(--bcc-red-hover);
+    }
+
+    .bcc-btn-dark {
+      background-color: var(--bcc-black);
+      color: var(--bcc-white);
+      border-color: var(--bcc-black);
+    }
+
+    .bcc-btn-dark:hover {
+      background-color: var(--bcc-red);
+      border-color: var(--bcc-red);
+    }
+
+    .bcc-btn-light {
+      background-color: var(--bcc-white);
+      color: var(--bcc-black);
+      border-color: var(--bcc-black);
+    }
+
+    .bcc-btn-light:hover {
+      background-color: var(--bcc-cream);
+    }
+
+    .bcc-badge-count {
+      background-color: var(--bcc-red);
+      color: var(--bcc-white);
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .bcc-hero {
+      background-color: var(--bcc-cream);
+      border-bottom: 2px solid var(--bcc-black);
+      padding: 36px 0;
+    }
+
+    .bcc-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 1024px) {
+      .bcc-hero-grid {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .bcc-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .bcc-kicker-dark {
+      background-color: var(--bcc-black);
+      color: var(--bcc-white);
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .bcc-kicker-green {
+      background-color: var(--bcc-green);
+      color: var(--bcc-white);
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .bcc-hero h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      color: var(--bcc-black);
+    }
+
+    .bcc-hero p {
+      margin: 0 0 12px;
+      line-height: 1.6;
+      color: var(--bcc-ink);
+    }
+
+    .bcc-aside-card {
+      background-color: var(--bcc-white);
+      border: 2px solid var(--bcc-black);
+      box-shadow: 4px 4px 0px var(--bcc-black);
+      overflow: hidden;
+    }
+
+    .bcc-aside-img-wrap {
+      height: 190px;
+      border-bottom: 2px solid var(--bcc-black);
+      overflow: hidden;
+      background-color: var(--bcc-cream);
+    }
+
+    .bcc-aside-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bcc-aside-body {
+      padding: 18px;
+    }
+
+    .bcc-aside-body h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      margin: 6px 0 8px;
+    }
+
+    .bcc-input {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      border: 2px solid var(--bcc-black);
+      background-color: var(--bcc-white);
+      color: var(--bcc-black);
+    }
+
+    .bcc-input:focus {
+      outline: 2px solid var(--bcc-red);
+      outline-offset: 1px;
+    }
+
+    .bcc-toolbar {
+      background-color: var(--bcc-white);
+      border-bottom: 2px solid var(--bcc-black);
+      padding: 18px 0;
+    }
+
+    .bcc-filter-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .bcc-filter-row {
+        grid-template-columns: 2fr 2fr 1.5fr 2fr;
+      }
+    }
+
+    .bcc-action-pair {
+      display: flex;
+      gap: 8px;
+    }
+
+    .bcc-action-pair .bcc-btn {
+      flex: 1;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .bcc-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .bcc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bcc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      background-color: var(--bcc-white);
+      color: var(--bcc-black);
+      cursor: pointer;
+    }
+
+    .bcc-pill.is-active {
+      background-color: var(--bcc-black);
+      color: var(--bcc-white);
+      border-color: var(--bcc-black);
+    }
+
+    .bcc-pill-dot {
+      width: 9px;
+      height: 9px;
+      border: 1px solid rgba(0, 0, 0, 0.3);
+      display: inline-block;
+    }
+
+    .bcc-workspace {
+      padding: 24px 0;
+    }
+
+    .bcc-split-box {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 2px solid var(--bcc-black);
+      box-shadow: 4px 4px 0px var(--bcc-black);
+      background-color: var(--bcc-white);
+    }
+
+    @media (min-width: 1024px) {
+      .bcc-split-box {
+        grid-template-columns: 5fr 7fr;
+      }
+    }
+
+    .bcc-sidebar {
+      border-bottom: 2px solid var(--bcc-black);
+      display: flex;
+      flex-direction: column;
+      height: 520px;
+    }
+
+    @media (min-width: 1024px) {
+      .bcc-sidebar {
+        border-bottom: 0;
+        border-right: 2px solid var(--bcc-black);
+        height: 620px;
+      }
+    }
+
+    .bcc-sidebar-head {
+      background-color: var(--bcc-black);
+      color: var(--bcc-white);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .bcc-sidebar-list {
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .bcc-sidebar-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .bcc-sidebar-item.is-active {
+      background-color: var(--bcc-cream);
+    }
+
+    .bcc-map-pane {
+      position: relative;
+      height: 460px;
+      background-color: var(--bcc-cream);
+    }
+
+    @media (min-width: 1024px) {
+      .bcc-map-pane {
+        height: 620px;
+      }
+    }
+
+    #bccWpMap {
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+    }
+
+    .bcc-star-icon {
+      background: transparent !important;
+      border: none !important;
+    }
+
+    .bcc-star-pin {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bcc-star-pin svg {
+      width: 32px;
+      height: 32px;
+      filter: drop-shadow(1px 2px 0px rgba(0, 0, 0, 0.7));
+    }
+
+    .bcc-star-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background-color: var(--bcc-red);
+      color: var(--bcc-white);
+      border: 1.5px solid var(--bcc-white);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 14px;
+      text-align: center;
+    }
+
+    .bcc-grid-section {
+      padding: 12px 0 36px;
+    }
+
+    .bcc-grid-header {
+      border-bottom: 2px solid var(--bcc-black);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bcc-grid-header h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 800;
+      margin: 2px 0 0;
+    }
+
+    .bcc-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .bcc-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .bcc-cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .bcc-card {
+      background-color: var(--bcc-white);
+      border: 2px solid var(--bcc-black);
+      box-shadow: 2px 2px 0px var(--bcc-black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bcc-card-img {
+      height: 185px;
+      border-bottom: 2px solid var(--bcc-black);
+      overflow: hidden;
+      background-color: var(--bcc-cream);
+      position: relative;
+    }
+
+    .bcc-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bcc-card-cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: var(--bcc-white);
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border: 1px solid var(--bcc-black);
+    }
+
+    .bcc-card-body {
+      padding: 16px;
+    }
+
+    .bcc-card-hood {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--bcc-red);
+      margin-bottom: 4px;
+    }
+
+    .bcc-card-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+
+    .bcc-card-desc {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--bcc-ink);
+      margin: 0 0 10px;
+    }
+
+    .bcc-card-meta {
+      font-size: 12px;
+      color: var(--bcc-muted);
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      padding-top: 8px;
+    }
+
+    .bcc-card-foot {
+      padding: 0 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bcc-story-box {
+      background-color: rgba(242, 237, 232, 0.75);
+      border-left: 3px solid var(--bcc-red);
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .bcc-story-box a {
+      color: var(--bcc-black);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .bcc-story-box a:hover {
+      color: var(--bcc-red);
+    }
+
+    .bcc-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bcc-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.65);
+      z-index: 9990;
+      display: none;
+    }
+
+    .bcc-drawer-backdrop.is-open {
+      display: block;
+    }
+
+    .bcc-drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background-color: var(--bcc-white);
+      border-left: 2px solid var(--bcc-black);
+      z-index: 9991;
+      display: none;
+      flex-direction: column;
+    }
+
+    .bcc-drawer-panel.is-open {
+      display: flex;
+    }
+
+    .bcc-drawer-head {
+      background-color: var(--bcc-black);
+      color: var(--bcc-white);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bcc-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 20px;
+      background-color: rgba(242, 237, 232, 0.35);
+    }
+
+    .bcc-drawer-foot {
+      padding: 12px 20px;
+      background-color: var(--bcc-cream);
+      border-top: 2px solid var(--bcc-black);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bcc-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 9999;
+      background-color: var(--bcc-black);
+      color: var(--bcc-white);
+      border: 2px solid var(--bcc-red);
+      padding: 10px 16px;
+      font-size: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .bcc-toast.is-visible {
+      display: block;
+    }
+  </style>
+
+  <div class="bcc-wp-helper-bar">
+    <span>
+      <strong>WordPress Embed Preview</strong> — Toggle duplicate masthead if your theme already shows a top header.
+    </span>
+    <label class="bcc-wp-toggle-label" for="bccHideMastheadToggle">
+      <input type="checkbox" id="bccHideMastheadToggle" />
+      <span>Hide Duplicate Top Masthead</span>
+    </label>
+  </div>
+
+  <header class="bcc-top-masthead">
+    <div class="bcc-container">
+      <div class="bcc-masthead-inner">
+        <a href="#bcc-wp-top" class="bcc-brand-link">
+          <span class="bcc-brand-mark" aria-hidden="true">B</span>
+          <span class="bcc-brand-title">Block Club Chicago</span>
+        </a>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" id="bccOpenDrawerBtn" class="bcc-btn bcc-btn-cream">
+            <span>My List &amp; Route</span>
+            <span id="bccSavedBadge" class="bcc-badge-count">0</span>
+          </button>
+          <a
+            href="https://blockclubchicago.org/subscribe/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bcc-btn bcc-btn-red"
+          >
+            Become A Member
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="bcc-wp-top" class="bcc-hero">
+    <div class="bcc-container">
+      <div class="bcc-hero-grid">
+        <div>
+          <div class="bcc-kicker-row">
+            <span class="bcc-kicker-dark">Summer Guide</span>
+            <span class="bcc-kicker-green">Free Things To Do Through September</span>
+          </div>
+          <h1>100+ Free Things To Do This Summer In Chicago</h1>
+          <p>
+            <strong>CHICAGO</strong> — You don&apos;t need to break the bank to enjoy summer in Chicago. The city&apos;s parks, beaches, neighborhood corridors, and cultural spaces are packed with free outings from June through September.
+          </p>
+          <p style="color: var(--bcc-muted); font-size: 14px;">
+            Filter by neighborhood, category, or proximity with <strong>★ Near Me</strong>, click any six-pointed Chicago star on the map, or build a timed stop-by-stop route. Always check ahead before heading out.
+          </p>
+        </div>
+
+        <aside class="bcc-aside-card">
+          <div class="bcc-aside-img-wrap">
+            <img
+              src="https://bcc-newspack.s3.amazonaws.com/uploads/2024/06/060524-Buckingham-Fountain-Colin-Boyle-6033-1024x682.jpg"
+              alt="Buckingham Fountain in Grant Park"
+              onerror="this.closest('.bcc-aside-img-wrap').style.display='none';"
+            />
+          </div>
+          <div class="bcc-aside-body">
+            <span style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bcc-red);">
+              Weekly Neighborhood Guides
+            </span>
+            <h2>Get local picks in your inbox</h2>
+            <p style="font-size: 12px; color: var(--bcc-muted); margin: 0 0 10px;">
+              Free neighborhood guides and Chicago reporting from Block Club Chicago.
+            </p>
+            <form id="bccWpNewsletterForm" style="display: flex; flex-direction: column; gap: 8px;">
+              <input type="email" id="bccWpEmail" required placeholder="you@example.com" class="bcc-input" />
+              <button type="submit" class="bcc-btn bcc-btn-dark" style="justify-content: center;">
+                Subscribe Free
+              </button>
+            </form>
+            <p id="bccWpNewsletterMsg" style="display: none; font-size: 12px; font-weight: 700; color: var(--bcc-green); margin: 8px 0 0;"></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="bcc-toolbar">
+    <div class="bcc-container">
+      <div class="bcc-filter-row">
+        <input
+          type="search"
+          id="bccWpSearch"
+          placeholder="Search parks, beaches, fests, neighborhoods..."
+          class="bcc-input"
+        />
+        <select id="bccWpNeighborhood" aria-label="Filter by neighborhood" class="bcc-input">
+          <option value="ALL">All Neighborhoods</option>
+        </select>
+        <select id="bccWpTiming" aria-label="Filter by timing" class="bcc-input">
+          <option value="ALL">Anytime (June–Sept.)</option>
+          <option value="DAILY">Daily / Open Often</option>
+          <option value="SEASONAL">Seasonal &amp; Events</option>
+        </select>
+        <div class="bcc-action-pair">
+          <button type="button" id="bccWpNearMeBtn" class="bcc-btn bcc-btn-light">
+            ★ Near Me
+          </button>
+          <button type="button" id="bccWpSurpriseBtn" class="bcc-btn bcc-btn-red">
+            ✦ Surprise Route
+          </button>
+        </div>
+      </div>
+
+      <div class="bcc-pills-row">
+        <div id="bccWpCategoryPills" class="bcc-pills"></div>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <span id="bccWpCountLabel" style="font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--bcc-muted);">
+            Showing 0 events
+          </span>
+          <button type="button" id="bccWpResetBtn" class="bcc-btn bcc-btn-light" style="padding: 5px 10px; font-size: 11px;">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bcc-workspace">
+    <div class="bcc-container">
+      <div class="bcc-split-box">
+        <div class="bcc-sidebar">
+          <div class="bcc-sidebar-head">
+            <span>Things To Do Directory</span>
+            <button
+              type="button"
+              id="bccWpDrawerShortcut"
+              style="background: none; border: 0; color: var(--bcc-cream); font-weight: 700; text-decoration: underline; font-size: 11px; cursor: pointer;"
+            >
+              Open Route Builder
+            </button>
+          </div>
+          <div id="bccWpSidebarList" class="bcc-sidebar-list"></div>
+        </div>
+        <div class="bcc-map-pane">
+          <div id="bccWpMap"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bcc-grid-section">
+    <div class="bcc-container">
+      <div class="bcc-grid-header">
+        <div>
+          <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bcc-red);">
+            Neighborhood Roundup
+          </span>
+          <h2>Explore Free Summer Spots &amp; Events</h2>
+        </div>
+        <span style="font-size: 12px; color: var(--bcc-muted);">
+          Always check event pages or call ahead for hours and free-day rules.
+        </span>
+      </div>
+      <div id="bccWpCardGrid" class="bcc-cards-grid"></div>
+    </div>
+  </section>
+
+  <div id="bccWpDrawerBackdrop" class="bcc-drawer-backdrop"></div>
+  <aside id="bccWpDrawerPanel" class="bcc-drawer-panel" role="dialog" aria-modal="true" aria-label="My Chicago Summer Route">
+    <div class="bcc-drawer-head">
+      <div>
+        <span style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.12em; color: var(--bcc-red); display: block;">
+          Timed Route Builder
+        </span>
+        <strong style="font-family: 'Newsreader', Georgia, serif; font-size: 22px;">My Summer Route</strong>
+      </div>
+      <button type="button" id="bccWpCloseDrawerBtn" class="bcc-btn bcc-btn-cream" style="padding: 5px 10px;">
+        ✕
+      </button>
+    </div>
+
+    <div style="padding: 12px 20px; background-color: var(--bcc-cream); border-bottom: 2px solid var(--bcc-black);">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
+        <label for="bccWpStartTime" style="font-size: 11px; font-weight: 800; text-transform: uppercase;">
+          Start Time:
+        </label>
+        <select id="bccWpStartTime" class="bcc-input" style="width: auto; padding: 5px 10px; font-size: 12px;">
+          <option value="540">9:00 AM</option>
+          <option value="600" selected>10:00 AM</option>
+          <option value="720">12:00 PM</option>
+          <option value="840">2:00 PM</option>
+          <option value="960">4:00 PM</option>
+        </select>
+      </div>
+      <div id="bccWpRouteSummary" style="font-size: 11px; color: var(--bcc-muted); font-weight: 600;"></div>
+    </div>
+
+    <div id="bccWpDrawerBody" class="bcc-drawer-body"></div>
+
+    <div class="bcc-drawer-foot">
+      <button type="button" id="bccWpCopyScheduleBtn" class="bcc-btn bcc-btn-light">Copy Schedule</button>
+      <button type="button" id="bccWpClearRouteBtn" class="bcc-btn bcc-btn-red">Clear Route</button>
+    </div>
+  </aside>
+
+  <div id="bccWpToast" class="bcc-toast" role="status" aria-live="polite"></div>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script>
+    (function () {
+      const wrapper = document.getElementById("bcc-wp-embed-wrapper");
+      if (!wrapper) return;
+
+      const mastheadToggle = document.getElementById("bccHideMastheadToggle");
+      if (mastheadToggle) {
+        mastheadToggle.addEventListener("change", function () {
+          wrapper.classList.toggle("bcc-hide-masthead", mastheadToggle.checked);
+        });
+      }
+
+      const CATEGORIES = {
+        "Parks & Gardens": { color: "#5D8D3A", mins: 90 },
+        "Beaches & Waterfront": { color: "#0284C7", mins: 120 },
+        "Festivals & Markets": { color: "#E94C21", mins: 120 },
+        "Music & Performance": { color: "#7C3AED", mins: 90 },
+        "Museums & Tours": { color: "#B45309", mins: 90 },
+        "Fitness & Recreation": { color: "#0D9488", mins: 75 }
+      };
+
+      const EVENTS = [
+        { id: 1, name: "Osaka Garden in Jackson Park", neighborhood: "Woodlawn", category: "Parks & Gardens", lat: 41.7848, lng: -87.5829, when: "Daily, 6 a.m.–11 p.m.", address: "6400 S. Stony Island Ave.", description: "Stroll arched bridges, waterfalls, and tranquil paths inside this historic Japanese-inspired garden.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2023/06/Osaka-Garden-Jackson-Park.jpg", website: "https://www.chicagoparkdistrict.com/parks-facilities/osaka-garden", storyTitle: "How Jackson Park's Osaka Garden Became A South Side Sanctuary", storyUrl: "https://blockclubchicago.org/tag/woodlawn/" },
+        { id: 2, name: "Big Marsh Park Bike & Nature Trails", neighborhood: "South Deering", category: "Fitness & Recreation", lat: 41.6828, lng: -87.5718, when: "Daily, 6 a.m.–9 p.m.", address: "11559 S. Stony Island Ave.", description: "Explore bike tracks, birding boardwalks, and reclaimed wetlands on the Far Southeast Side.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2023/07/Big-Marsh-Park-Chicago.jpg", website: "https://www.chicagoparkdistrict.com/parks-facilities/big-marsh-park", storyTitle: "Inside Big Marsh Park's Transformation From Slag Heap To Nature Hub", storyUrl: "https://blockclubchicago.org/tag/south-deering/" },
+        { id: 3, name: "Montrose Beach & Bird Sanctuary", neighborhood: "Uptown", category: "Beaches & Waterfront", lat: 41.9655, lng: -87.6392, when: "Daily, 6 a.m.–11 p.m.", address: "4400 N. Simonds Dr.", description: "Walk the dune sanctuary, swim or relax on the sand, and follow the lakefront trail.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2026/05/050526-Willets-Montrose-Beach-Colin-Boyle-9571-1024x682.jpg", website: "https://www.chicagoparkdistrict.com/parks-facilities/montrose-beach", storyTitle: "Why Birders And Beachgoers Love Uptown's Montrose Point", storyUrl: "https://blockclubchicago.org/tag/uptown/" },
+        { id: 4, name: "Promontory Point & Point Beach", neighborhood: "Hyde Park", category: "Beaches & Waterfront", lat: 41.7946, lng: -87.5798, when: "Daily, 6 a.m.–11 p.m.", address: "5491 S. Promontory Dr.", description: "Take in skyline views, walk the limestone shoreline, and enjoy Hyde Park's lakefront.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2024/02/022324-Promontory-Point-Hyde-Park-Colin-Boyle-5420-1024x683.jpg", website: "https://www.chicagoparkdistrict.com/parks-facilities/burnham-park-promontory-point", storyTitle: "Why Promontory Point Keeps Drawing Neighbors Back To The Water", storyUrl: "https://blockclubchicago.org/tag/hyde-park/" },
+        { id: 5, name: "Garfield Park Conservatory & Gardens", neighborhood: "Garfield Park", category: "Parks & Gardens", lat: 41.8861, lng: -87.7178, when: "Check free-entry hours & reservations", address: "300 N. Central Park Ave.", description: "Explore lush indoor plant rooms and outdoor gardens in Garfield Park.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2026/04/043026-Garfield-Park-Conservatory-Childrens-Colin-Boyle-4907-1024x682.jpg", website: "https://garfieldconservatory.org/", storyTitle: "Inside Garfield Park Conservatory's Tropical & Desert Rooms", storyUrl: "https://blockclubchicago.org/tag/garfield-park/" },
+        { id: 6, name: "Lincoln Park Zoo", neighborhood: "Lincoln Park", category: "Museums & Tours", lat: 41.9211, lng: -87.6336, when: "Daily, 8 a.m.–5 p.m. (free admission)", address: "2001 N. Clark St.", description: "Visit animal habitats, boardwalks, and garden paths across 49 acres in Lincoln Park.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2026/04/Rhino-Calf-Image-1-1024x576.png", website: "https://www.lpzoo.org/", storyTitle: "What's New At Lincoln Park Zoo For Summer Visitors", storyUrl: "https://blockclubchicago.org/tag/lincoln-park/" },
+        { id: 7, name: "Grant Park Music Festival & Pritzker Pavilion", neighborhood: "The Loop", category: "Music & Performance", lat: 41.8826, lng: -87.6226, when: "Select summer concerts & film nights", address: "201 E. Randolph St.", description: "Hear outdoor music and summer series programming at Jay Pritzker Pavilion.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2023/06/Millennium-Park-Pritzker-Pavilion.jpg", website: "https://www.grantparkmusicfestival.com/", storyTitle: "Chicago's Free Outdoor Symphony Season Returns To Grant Park", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+        { id: 8, name: "Oak Street Beach & Lakefront Trail", neighborhood: "Gold Coast", category: "Beaches & Waterfront", lat: 41.9032, lng: -87.6238, when: "Daily beach & trail hours", address: "1000 N. Lake Shore Dr.", description: "Enjoy beach time, morning workouts, and lakefront views along the Gold Coast.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2025/06/062725-RisePilatesClub_23-1024x683.jpg", website: "https://www.chicagoparkdistrict.com/parks-facilities/oak-street-beach", storyTitle: "Summer Days Along Oak Street Beach And The Lakefront Trail", storyUrl: "https://blockclubchicago.org/tag/gold-coast/" },
+        { id: 9, name: "Chicago Cultural Center Exhibitions", neighborhood: "The Loop", category: "Museums & Tours", lat: 41.8837, lng: -87.6251, when: "Check current free gallery hours", address: "78 E. Washington St.", description: "Explore free art exhibitions and landmark halls across from Millennium Park.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2024/04/040524-Cut-the-Tape-Cultural-Center-Colin-Boyle-1398-1024x683.jpg", website: "https://www.chicago.gov/city/en/depts/dca/supp_info/chicago_cultural_center.html", storyTitle: "Free Art & Architecture To See Inside The Chicago Cultural Center", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+        { id: 10, name: "Logan Square Farmers Market", neighborhood: "Logan Square", category: "Festivals & Markets", lat: 41.9233, lng: -87.7058, when: "Sundays, 9 a.m.–3 p.m.", address: "2507 N. Kedzie Blvd.", description: "Browse local produce, flowers, and neighborhood energy along Logan Boulevard.", image: "", website: "https://logan-square-farmers-market.com/", storyTitle: "How Logan Square's Farmers Market Anchors Sunday Mornings", storyUrl: "https://blockclubchicago.org/tag/logan-square/" },
+        { id: 11, name: "Pullman National Historical Park Grounds", neighborhood: "Pullman", category: "Museums & Tours", lat: 41.6915, lng: -87.6062, when: "Check park & visitor hours", address: "11111 S. Forrestville Ave.", description: "Explore historic Pullman architecture and landmark grounds on the Far South Side.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2020/05/Pullman-040920-ColinBoyle-6177.jpg", website: "https://www.nps.gov/pull/index.htm", storyTitle: "Exploring Pullman's Landmark Architecture And History", storyUrl: "https://blockclubchicago.org/tag/pullman/" },
+        { id: 12, name: "Steelworkers Park Shoreline", neighborhood: "South Chicago", category: "Parks & Gardens", lat: 41.7399, lng: -87.5349, when: "Daily park hours", address: "8701 S. Lake Shore Dr.", description: "Take in wide Lake Michigan views along a reclaimed South Chicago lakefront park.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2026/01/010226-Steelworkers-Park-Fishing-Colin-Boyle-5082-1024x682.jpg", website: "https://www.chicagoparkdistrict.com/parks-facilities/steelworkers-park", storyTitle: "How Steelworkers Park Reclaimed A Historic South Chicago Shoreline", storyUrl: "https://blockclubchicago.org/tag/south-chicago/" }
+      ];
+
+      const state = {
+        search: "",
+        neighborhood: "ALL",
+        timing: "ALL",
+        category: "ALL",
+        nearMe: false,
+        userCoords: null,
+        activeId: null,
+        routeIds: [1, 4],
+        startMinutes: 600
+      };
+
+      let map = null;
+      let markerLayer = null;
+      let routeLine = null;
+
+      function esc(str) {
+        return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function escAttr(str) {
+        return String(str || "").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function milesBetween(lat1, lng1, lat2, lng2) {
+        const toRad = (d) => (d * Math.PI) / 180;
+        const R = 3958.8;
+        const dLat = toRad(lat2 - lat1);
+        const dLng = toRad(lng2 - lng1);
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+
+      function formatClock(totalMins) {
+        const wrapped = ((totalMins % 1440) + 1440) % 1440;
+        const h24 = Math.floor(wrapped / 60);
+        const m = wrapped % 60;
+        const suffix = h24 >= 12 ? "PM" : "AM";
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return h12 + ":" + String(m).padStart(2, "0") + " " + suffix;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("bccWpToast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("is-visible"), 2600);
+      }
+
+      function populateFilters() {
+        const hoodSelect = document.getElementById("bccWpNeighborhood");
+        const hoods = Array.from(new Set(EVENTS.map((e) => e.neighborhood))).sort();
+        hoods.forEach((h) => {
+          const opt = document.createElement("option");
+          opt.value = h;
+          opt.textContent = h;
+          hoodSelect.appendChild(opt);
+        });
+
+        const pillsEl = document.getElementById("bccWpCategoryPills");
+        const cats = ["ALL"].concat(Object.keys(CATEGORIES));
+        pillsEl.innerHTML = cats
+          .map((c) => {
+            const active = state.category === c ? "is-active" : "";
+            const meta = CATEGORIES[c];
+            const dot = meta ? '<span class="bcc-pill-dot" style="background-color:' + meta.color + '"></span>' : "";
+            return '<button type="button" class="bcc-pill ' + active + '" data-cat="' + escAttr(c) + '">' + dot + esc(c === "ALL" ? "All Categories" : c) + "</button>";
+          })
+          .join("");
+
+        pillsEl.querySelectorAll(".bcc-pill").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.category = btn.getAttribute("data-cat") || "ALL";
+            populateFilters();
+            render();
+          });
+        });
+      }
+
+      function getFiltered() {
+        const q = state.search.trim().toLowerCase();
+        let list = EVENTS.map((ev) => {
+          const copy = Object.assign({}, ev);
+          if (state.nearMe && state.userCoords) copy.miles = milesBetween(state.userCoords.lat, state.userCoords.lng, ev.lat, ev.lng);
+          return copy;
+        });
+
+        if (state.neighborhood !== "ALL") list = list.filter((e) => e.neighborhood === state.neighborhood);
+        if (state.category !== "ALL") list = list.filter((e) => e.category === state.category);
+        if (state.timing === "DAILY") list = list.filter((e) => e.when.toLowerCase().includes("daily"));
+        else if (state.timing === "SEASONAL") list = list.filter((e) => !e.when.toLowerCase().includes("daily"));
+        if (q) {
+          list = list.filter((e) => (e.name + " " + e.neighborhood + " " + e.category + " " + e.description + " " + e.address).toLowerCase().includes(q));
+        }
+        if (state.nearMe && state.userCoords) list.sort((a, b) => (a.miles || 999) - (b.miles || 999));
+        return list;
+      }
+
+      function initMap() {
+        if (typeof L === "undefined") return;
+        map = L.map("bccWpMap", { center: [41.865, -87.655], zoom: 11 });
+        L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+          attribution: "&copy; OpenStreetMap &copy; CARTO",
+          subdomains: "abcd",
+          maxZoom: 19
+        }).addTo(map);
+        markerLayer = L.layerGroup().addTo(map);
+        routeLine = L.polyline([], { color: "#E94C21", weight: 4, opacity: 0.9, dashArray: "8, 8" }).addTo(map);
+      }
+
+      function renderMap(items) {
+        if (!map || !markerLayer) return;
+        markerLayer.clearLayers();
+
+        items.forEach((ev) => {
+          const meta = CATEGORIES[ev.category] || { color: "#E94C21" };
+          const stopIdx = state.routeIds.indexOf(ev.id);
+          const badge = stopIdx !== -1 ? '<span class="bcc-star-badge">' + (stopIdx + 1) + "</span>" : "";
+          const svg = '<svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 62,33 93,27 72,50 93,73 62,67 50,96 38,67 7,73 28,50 7,27 38,33" fill="' + escAttr(meta.color) + '"/></svg>';
+          const icon = L.divIcon({
+            className: "bcc-star-icon",
+            html: '<div class="bcc-star-pin">' + svg + badge + "</div>",
+            iconSize: [32, 32],
+            iconAnchor: [16, 16],
+            popupAnchor: [0, -16]
+          });
+
+          const marker = L.marker([ev.lat, ev.lng], { icon }).addTo(markerLayer);
+          marker.bindPopup(
+            '<div style="font-family:Plus Jakarta Sans,sans-serif;min-width:200px;"><div style="font-size:10px;font-weight:800;text-transform:uppercase;color:' + escAttr(meta.color) + ';">' + esc(ev.neighborhood) + '</div><div style="font-weight:800;font-size:14px;margin:2px 0 4px;">' + esc(ev.name) + '</div><div style="font-size:11px;color:#525252;margin-bottom:6px;">' + esc(ev.when) + '</div><a href="' + escAttr(ev.website) + '" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:700;color:#E94C21;">Event Website ↗</a></div>'
+          );
+          marker.on("click", () => {
+            state.activeId = ev.id;
+            renderSidebar(items);
+          });
+        });
+
+        const orderedStops = state.routeIds.map((id) => EVENTS.find((e) => e.id === id)).filter(Boolean);
+        if (routeLine) routeLine.setLatLngs(orderedStops.map((s) => [s.lat, s.lng]));
+      }
+
+      function toggleRouteStop(id) {
+        const idx = state.routeIds.indexOf(id);
+        if (idx !== -1) {
+          state.routeIds.splice(idx, 1);
+          showToast("Removed stop from route");
+        } else {
+          state.routeIds.push(id);
+          showToast("Added stop to route");
+        }
+        render();
+        renderDrawer();
+      }
+
+      function renderSidebar(items) {
+        const listEl = document.getElementById("bccWpSidebarList");
+        if (!listEl) return;
+        if (items.length === 0) {
+          listEl.innerHTML = '<div style="padding:24px;text-align:center;font-size:13px;color:#525252;">No matching spots found.</div>';
+          return;
+        }
+        listEl.innerHTML = items
+          .map((ev) => {
+            const meta = CATEGORIES[ev.category] || { color: "#E94C21" };
+            const activeCls = state.activeId === ev.id ? "is-active" : "";
+            const inRoute = state.routeIds.includes(ev.id);
+            const distText = typeof ev.miles === "number" ? " · " + ev.miles.toFixed(1) + " mi" : "";
+            return (
+              '<div class="bcc-sidebar-item ' + activeCls + '" style="border-left:4px solid ' + escAttr(meta.color) + ';">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+              '<button type="button" data-focus="' + ev.id + '" style="background:none;border:0;padding:0;text-align:left;cursor:pointer;flex:1;">' +
+              '<div style="font-size:10px;font-weight:800;text-transform:uppercase;color:#525252;">' + esc(ev.neighborhood) + distText + "</div>" +
+              '<div style="font-family:Newsreader,serif;font-size:16px;font-weight:700;color:#000;">' + esc(ev.name) + "</div>" +
+              "</button>" +
+              '<button type="button" data-route="' + ev.id + '" class="bcc-btn ' + (inRoute ? "bcc-btn-red" : "bcc-btn-light") + '" style="padding:4px 8px;font-size:10px;">' + (inRoute ? "✓ Stop" : "+ Stop") + "</button>" +
+              "</div>" +
+              '<div style="font-size:11px;color:#525252;margin-top:4px;">' + esc(ev.when) + "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        listEl.querySelectorAll("[data-focus]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = Number(btn.getAttribute("data-focus"));
+            const ev = EVENTS.find((x) => x.id === id);
+            state.activeId = id;
+            renderSidebar(items);
+            if (ev && map) map.flyTo([ev.lat, ev.lng], 14, { duration: 0.5 });
+          });
+        });
+
+        listEl.querySelectorAll("[data-route]").forEach((btn) => {
+          btn.addEventListener("click", () => toggleRouteStop(Number(btn.getAttribute("data-route"))));
+        });
+      }
+
+      function renderCards(items) {
+        const gridEl = document.getElementById("bccWpCardGrid");
+        if (!gridEl) return;
+        if (items.length === 0) {
+          gridEl.innerHTML = '<div style="padding:28px;border:2px solid #000;background:#F2EDE8;">No events match the selected filters.</div>';
+          return;
+        }
+        gridEl.innerHTML = items
+          .map((ev) => {
+            const meta = CATEGORIES[ev.category] || { color: "#E94C21" };
+            const inRoute = state.routeIds.includes(ev.id);
+            const imgHtml = ev.image
+              ? '<div class="bcc-card-img"><img src="' + escAttr(ev.image) + '" alt="' + escAttr(ev.name) + '" onerror="this.closest(\'.bcc-card-img\').style.display=\'none\';" /><span class="bcc-card-cat-tag" style="background-color:' + escAttr(meta.color) + ';">' + esc(ev.category) + "</span></div>"
+              : "";
+            return (
+              '<article class="bcc-card">' +
+              "<div>" + imgHtml +
+              '<div class="bcc-card-body"><div class="bcc-card-hood">' + esc(ev.neighborhood) + '</div><h3 class="bcc-card-title">' + esc(ev.name) + '</h3><p class="bcc-card-desc">' + esc(ev.description) + '</p><div class="bcc-card-meta"><strong>When:</strong> ' + esc(ev.when) + "<br/><strong>Where:</strong> " + esc(ev.address) + "</div></div>" +
+              "</div>" +
+              '<div class="bcc-card-foot"><div class="bcc-story-box"><span style="font-size:10px;font-weight:800;text-transform:uppercase;color:#E94C21;display:block;">Block Club Story</span><a href="' + escAttr(ev.storyUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.storyTitle) + ' →</a></div><div class="bcc-card-actions"><button type="button" data-route="' + ev.id + '" class="bcc-btn ' + (inRoute ? "bcc-btn-red" : "bcc-btn-light") + '" style="padding:6px 10px;font-size:11px;">' + (inRoute ? "✓ In Route" : "+ Add Stop") + '</button><a href="' + escAttr(ev.website) + '" target="_blank" rel="noopener noreferrer" class="bcc-btn bcc-btn-dark" style="margin-left:auto;padding:6px 10px;font-size:11px;">Website ↗</a></div></div>' +
+              "</article>"
+            );
+          })
+          .join("");
+
+        gridEl.querySelectorAll("[data-route]").forEach((btn) => {
+          btn.addEventListener("click", () => toggleRouteStop(Number(btn.getAttribute("data-route"))));
+        });
+      }
+
+      function renderDrawer() {
+        const bodyEl = document.getElementById("bccWpDrawerBody");
+        const sumEl = document.getElementById("bccWpRouteSummary");
+        if (!bodyEl || !sumEl) return;
+
+        const stops = state.routeIds.map((id) => EVENTS.find((e) => e.id === id)).filter(Boolean);
+        if (stops.length === 0) {
+          sumEl.textContent = "Add stops to build a timed schedule.";
+          bodyEl.innerHTML = '<div style="background:#fff;border:2px solid #000;padding:18px;font-size:13px;">No stops in your route yet. Click <strong>+ Stop</strong> on any listing or click <strong>✦ Surprise Route</strong>.</div>';
+          return;
+        }
+
+        let cursor = state.startMinutes;
+        let miles = 0;
+        bodyEl.innerHTML = stops
+          .map((ev, idx) => {
+            const meta = CATEGORIES[ev.category] || { mins: 90 };
+            if (idx > 0) {
+              const prev = stops[idx - 1];
+              const leg = milesBetween(prev.lat, prev.lng, ev.lat, ev.lng);
+              miles += leg;
+              cursor += Math.max(10, Math.round(leg * 12));
+            }
+            const startStr = formatClock(cursor);
+            const endStr = formatClock(cursor + meta.mins);
+            cursor += meta.mins;
+            return (
+              '<div style="background:#fff;border:2px solid #000;padding:12px;margin-bottom:10px;"><div style="font-size:11px;font-weight:800;color:#E94C21;">STOP ' + (idx + 1) + " · " + startStr + " – " + endStr + '</div><div style="font-family:Newsreader,serif;font-size:17px;font-weight:700;margin:2px 0;">' + esc(ev.name) + '</div><div style="font-size:11px;color:#525252;margin-bottom:8px;">' + esc(ev.neighborhood) + " · " + esc(ev.address) + '</div><button type="button" data-remove="' + ev.id + '" class="bcc-btn bcc-btn-light" style="padding:4px 8px;font-size:10px;">Remove</button></div>'
+            );
+          })
+          .join("");
+
+        sumEl.textContent = stops.length + " stops · Est. finish " + formatClock(cursor) + " · " + miles.toFixed(1) + " mi";
+
+        bodyEl.querySelectorAll("[data-remove]").forEach((btn) => {
+          btn.addEventListener("click", () => toggleRouteStop(Number(btn.getAttribute("data-remove"))));
+        });
+      }
+
+      function openDrawer() {
+        renderDrawer();
+        document.getElementById("bccWpDrawerBackdrop").classList.add("is-open");
+        document.getElementById("bccWpDrawerPanel").classList.add("is-open");
+      }
+
+      function closeDrawer() {
+        document.getElementById("bccWpDrawerBackdrop").classList.remove("is-open");
+        document.getElementById("bccWpDrawerPanel").classList.remove("is-open");
+      }
+
+      function render() {
+        const filtered = getFiltered();
+        const badge = document.getElementById("bccSavedBadge");
+        if (badge) badge.textContent = String(state.routeIds.length);
+        const countLbl = document.getElementById("bccWpCountLabel");
+        if (countLbl) countLbl.textContent = "Showing " + filtered.length + " of " + EVENTS.length;
+        renderSidebar(filtered);
+        renderCards(filtered);
+        renderMap(filtered);
+      }
+
+      document.getElementById("bccWpSearch").addEventListener("input", (e) => { state.search = e.target.value; render(); });
+      document.getElementById("bccWpNeighborhood").addEventListener("change", (e) => { state.neighborhood = e.target.value; render(); });
+      document.getElementById("bccWpTiming").addEventListener("change", (e) => { state.timing = e.target.value; render(); });
+      document.getElementById("bccWpResetBtn").addEventListener("click", () => {
+        state.search = ""; state.neighborhood = "ALL"; state.timing = "ALL"; state.category = "ALL"; state.nearMe = false;
+        document.getElementById("bccWpSearch").value = "";
+        document.getElementById("bccWpNeighborhood").value = "ALL";
+        document.getElementById("bccWpTiming").value = "ALL";
+        populateFilters();
+        render();
+      });
+      document.getElementById("bccWpNearMeBtn").addEventListener("click", () => {
+        const applyCoords = (coords, label) => { state.userCoords = coords; state.nearMe = true; render(); showToast("Sorted closest to " + label); };
+        const fallback = { lat: 41.9233, lng: -87.7058 };
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            (p) => applyCoords({ lat: p.coords.latitude, lng: p.coords.longitude }, "your location"),
+            () => applyCoords(fallback, "Logan Square"),
+            { timeout: 4000 }
+          );
+        } else {
+          applyCoords(fallback, "Logan Square");
+        }
+      });
+      document.getElementById("bccWpSurpriseBtn").addEventListener("click", () => {
+        const shuffled = EVENTS.slice().sort(() => Math.random() - 0.5);
+        state.routeIds = shuffled.slice(0, 3).map((e) => e.id);
+        render();
+        openDrawer();
+        showToast("Built a 3-stop surprise summer route!");
+      });
+      document.getElementById("bccWpStartTime").addEventListener("change", (e) => { state.startMinutes = Number(e.target.value); renderDrawer(); });
+      document.getElementById("bccWpClearRouteBtn").addEventListener("click", () => { state.routeIds = []; render(); renderDrawer(); });
+      document.getElementById("bccWpCopyScheduleBtn").addEventListener("click", () => {
+        const stops = state.routeIds.map((id) => EVENTS.find((e) => e.id === id)).filter(Boolean);
+        if (!stops.length) { showToast("No stops to copy"); return; }
+        const text = stops.map((s, i) => i + 1 + ". " + s.name + " (" + s.neighborhood + ")").join("\n");
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Route copied to clipboard"); } catch (err) { showToast("Unable to copy route"); }
+        document.body.removeChild(ta);
+      });
+      document.getElementById("bccOpenDrawerBtn").addEventListener("click", openDrawer);
+      document.getElementById("bccWpDrawerShortcut").addEventListener("click", openDrawer);
+      document.getElementById("bccWpCloseDrawerBtn").addEventListener("click", closeDrawer);
+      document.getElementById("bccWpDrawerBackdrop").addEventListener("click", closeDrawer);
+
+      document.getElementById("bccWpNewsletterForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("bccWpEmail");
+        const msg = document.getElementById("bccWpNewsletterMsg");
+        if (input && msg) {
+          msg.textContent = "✓ Subscribed " + input.value + " to neighborhood guides.";
+          msg.style.display = "block";
+          input.value = "";
+        }
+      });
+
+      populateFilters();
+      initMap();
+      render();
+    })();
+  </script>
+</div>
