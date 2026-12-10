@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100+ Free Things To Do This Summer In Chicago — Block Club Chicago</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Leaflet CSS & JS for Interactive Map -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Grotesque Sans Fallback) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "bcc-black": "#000000",
+            "bcc-white": "#FFFFFF",
+            "bcc-cream": "#F2EDE8",
+            "bcc-cream-dark": "#E5DDD4",
+            "bcc-red": "#FF3B00",
+            "bcc-red-hover": "#D93200",
+            "bcc-green": "#16A34A",
+            "bcc-ink": "#141414",
+            "bcc-muted": "#525252"
+          },
+          fontFamily: {
+            grotesque: ["'Basis Grotesque'", "'Plus Jakarta Sans'", "Helvetica Neue", "Arial", "sans-serif"],
+            serif: ["'Basis Grotesque'", "'Plus Jakarta Sans'", "Helvetica Neue", "Arial", "sans-serif"],
+            sans: ["'Plus Jakarta Sans'", "Helvetica Neue", "Arial", "sans-serif"]
+          },
+          boxShadow: {
+            "editorial": "4px 4px 0px #000000",
+            "editorial-sm": "2px 2px 0px #000000",
+            "editorial-red": "4px 4px 0px #FF3B00"
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    @font-face {
+      font-family: 'Basis Grotesque';
+      src: local('Basis Grotesque Regular'), local('Basis Grotesque'), local('BasisGrotesque-Regular');
+      font-weight: 400 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Basis Grotesque';
+      src: local('Basis Grotesque Bold'), local('BasisGrotesque-Bold');
+      font-weight: 600 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #FFFFFF;
+      color: #000000;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-grotesque, .font-editorial, .bcc-masthead-title, .bcc-event-name {
+      font-family: 'Basis Grotesque', 'Plus Jakarta Sans', Helvetica Neue, Arial, sans-serif;
+    }
+
+    .bcc-masthead-title {
+      letter-spacing: -0.025em;
+    }
+
+    .font-ui, .font-body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .bcc-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .bcc-scroll::-webkit-scrollbar-track {
+      background: #F2EDE8;
+      border-left: 1px solid #000000;
+    }
+    .bcc-scroll::-webkit-scrollbar-thumb {
+      background: #000000;
+    }
+    .bcc-scroll::-webkit-scrollbar-thumb:hover {
+      background: #FF3B00;
+    }
+
+    .bcc-custom-pin-wrap {
+      background: transparent !important;
+      border: none !important;
+    }
+
+    .bcc-star-pin {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+      cursor: pointer;
+    }
+
+    .bcc-star-pin svg {
+      width: 34px;
+      height: 34px;
+      filter: drop-shadow(1px 2px 0px rgba(0, 0, 0, 0.75));
+      transition: transform 0.15s ease;
+    }
+
+    .bcc-star-pin:hover svg,
+    .bcc-star-pin.is-active svg {
+      transform: scale(1.16);
+    }
+
+    .bcc-star-pin.is-saved svg {
+      filter: drop-shadow(0px 0px 4px rgba(255, 59, 0, 0.85)) drop-shadow(1px 2px 0px #000000);
+    }
+
+    .bcc-pin-badge {
+      position: absolute;
+      top: -5px;
+      right: -6px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background-color: #000000;
+      color: #FFFFFF;
+      border: 1.5px solid #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 15px;
+      text-align: center;
+      box-shadow: 1px 1px 0px #000000;
+    }
+
+    .bcc-pin-badge.is-route {
+      background-color: #FF3B00;
+    }
+
+    .bcc-popup .leaflet-popup-content-wrapper {
+      border-radius: 0px;
+      border: 2px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      padding: 0;
+      overflow: hidden;
+      background: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .bcc-popup .leaflet-popup-content {
+      margin: 0;
+      width: 288px !important;
+    }
+
+    .bcc-popup .leaflet-popup-tip {
+      background: #000000;
+    }
+
+    .bcc-popup a.leaflet-popup-close-button {
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 4px 8px;
+      top: 2px;
+      right: 2px;
+      z-index: 10;
+    }
+
+    .bcc-popup a.leaflet-popup-close-button:hover {
+      color: #F2EDE8;
+    }
+
+    .bcc-card:hover .bcc-card-img {
+      transform: scale(1.03);
+    }
+
+    .bcc-card-img {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #toastBanner {
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-bcc-white text-bcc-black antialiased selection:bg-bcc-red selection:text-white">
+
+  <header class="w-full bg-bcc-black text-bcc-white border-b-2 border-bcc-black sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none shrink-0">
+        <span
+          aria-hidden="true"
+          class="w-9 h-9 border-2 border-bcc-white bg-bcc-black text-bcc-white flex items-center justify-center font-grotesque font-extrabold text-xl leading-none select-none group-hover:border-bcc-red group-hover:text-bcc-red transition-colors"
+        >
+          B
+        </span>
+        <span class="bcc-masthead-title text-xl sm:text-2xl font-extrabold tracking-tight text-bcc-white leading-none">
+          Block Club Chicago
+        </span>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          id="openBucketBtn"
+          onclick="openBucketListDrawer()"
+          class="flex items-center gap-2 px-3 py-1.5 bg-bcc-cream text-bcc-black border border-bcc-white text-xs sm:text-sm font-bold hover:bg-bcc-white transition-colors cursor-pointer"
+        >
+          <span>My List &amp; Route</span>
+          <span
+            id="savedCountBadge"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 bg-bcc-red text-white text-xs font-extrabold"
+          >
+            0
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openConversionModal('membership')"
+          class="px-3 sm:px-4 py-1.5 bg-bcc-red text-white border border-bcc-red text-xs sm:text-sm font-bold hover:bg-bcc-red-hover transition-colors cursor-pointer"
+        >
+          Become A Member
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="bg-bcc-cream border-b-2 border-bcc-black">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8">
+          <div class="inline-flex flex-wrap items-center gap-2 mb-3">
+            <span class="px-2.5 py-1 bg-bcc-black text-bcc-white text-[11px] font-extrabold uppercase tracking-[0.14em] font-grotesque">
+              Summer Guide
+            </span>
+            <span class="px-2.5 py-1 bg-bcc-green text-white text-[11px] font-extrabold uppercase tracking-[0.12em] font-grotesque">
+              101 Free Things To Do Through September
+            </span>
+          </div>
+
+          <h1 class="font-grotesque text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold text-bcc-black leading-[1.04] tracking-tight mb-4">
+            100+ Free Things To Do This Summer In Chicago
+          </h1>
+
+          <p class="text-base sm:text-lg text-bcc-ink leading-relaxed mb-4 max-w-3xl">
+            <strong>CHICAGO</strong> — You don&apos;t need to break the bank to enjoy summer in Chicago. The city&apos;s parks and beaches are ripe for exploring, whether you&apos;re enjoying Japanese-inspired landscaping at the Osaka Garden or getting an adrenaline fix on the bike tracks at Big Marsh Park. You can attend everything from music festivals to a neighborhood Renaissance faire for free.
+          </p>
+
+          <p class="text-sm sm:text-base text-bcc-muted leading-relaxed max-w-3xl">
+            Chicago residents can play tourist for a day by signing up for the city&apos;s free neighborhood tours and take in underrated local gems like Promontory Point. Block Club has rounded up <strong>101 free things</strong> you can do in the city through September. As always, call or email ahead to get all the details — some deals are free only for Chicago residents.
+          </p>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="bg-bcc-white border-2 border-bcc-black shadow-editorial overflow-hidden">
+            <div class="relative h-48 sm:h-52 bg-bcc-cream border-b-2 border-bcc-black overflow-hidden">
+              <img
+                src="https://bcc-newspack.s3.amazonaws.com/uploads/2024/06/060524-Buckingham-Fountain-Colin-Boyle-6033-1024x682.jpg"
+                alt="Chicago lakefront and skyline view along Grant Park and Buckingham Fountain"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x520/E5DDD4/000000?text=Chicago+Lakefront';"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute bottom-2.5 left-2.5 px-2 py-0.5 bg-bcc-black text-bcc-white text-[10px] font-extrabold uppercase tracking-[0.14em] font-grotesque">
+                Chicago Lakefront
+              </span>
+            </div>
+
+            <div class="p-5">
+              <div class="flex items-center justify-between border-b border-bcc-black/15 pb-2.5 mb-3">
+                <span class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-bcc-red font-grotesque">
+                  Weekly Neighborhood Guides
+                </span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-bcc-green font-grotesque">
+                  Free Sign-Up
+                </span>
+              </div>
+              <h2 class="font-grotesque text-xl font-bold text-bcc-black leading-snug mb-1.5">
+                Subscribe to weekly neighborhood guides
+              </h2>
+              <p class="text-xs sm:text-sm text-bcc-muted leading-relaxed mb-3.5">
+                Get Block Club reporters&apos; weekly picks for free festivals, park hangouts, and local events across Chicago&apos;s neighborhoods.
+              </p>
+              <form id="heroNewsletterForm" class="space-y-2">
+                <label for="heroEmailInput" class="sr-only">Email address</label>
+                <input
+                  id="heroEmailInput"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  class="w-full px-3 py-2 text-sm bg-bcc-cream/60 border border-bcc-black text-bcc-black placeholder:text-bcc-muted focus:outline-none focus:ring-2 focus:ring-bcc-red"
+                />
+                <button
+                  type="submit"
+                  class="w-full py-2.5 px-4 bg-bcc-black text-bcc-white text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-red transition-colors cursor-pointer"
+                >
+                  Subscribe To Weekly Guides
+                </button>
+              </form>
+              <p id="heroNewsletterStatus" class="hidden mt-2 text-xs font-bold text-bcc-green"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="explorer-section" class="bg-bcc-white border-b-2 border-bcc-black">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center mb-4">
+        <div class="md:col-span-3 relative">
+          <label for="searchInput" class="sr-only">Search events, parks, festivals, or addresses</label>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search parks, fests, beaches, streets..."
+            class="w-full pl-3.5 pr-8 py-2.5 text-sm bg-bcc-cream/45 border-2 border-bcc-black text-bcc-black placeholder:text-bcc-muted focus:outline-none focus:bg-bcc-white focus:border-bcc-red"
+          />
+          <button
+            type="button"
+            id="clearSearchBtn"
+            title="Clear search"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-extrabold uppercase text-bcc-muted hover:text-bcc-black cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="md:col-span-3 relative" id="neighborhoodDropdownContainer">
+          <label for="neighborhoodSearchInput" class="sr-only">Search and select a Chicago neighborhood</label>
+          <div class="relative flex items-center">
+            <input
+              id="neighborhoodSearchInput"
+              type="text"
+              autocomplete="off"
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="neighborhoodDropdownMenu"
+              placeholder="All Neighborhoods (Search or select)"
+              class="w-full pl-3.5 pr-16 py-2.5 text-sm font-bold bg-bcc-cream/45 border-2 border-bcc-black text-bcc-black placeholder:text-bcc-black/75 focus:outline-none focus:bg-bcc-white focus:border-bcc-red"
+            />
+            <button
+              type="button"
+              id="clearNeighborhoodBtn"
+              title="Reset to all neighborhoods"
+              class="hidden absolute right-8 text-xs font-extrabold text-bcc-muted hover:text-bcc-black px-1 cursor-pointer"
+            >
+              ✕
+            </button>
+            <button
+              type="button"
+              id="toggleNeighborhoodMenuBtn"
+              aria-label="Toggle neighborhoods dropdown"
+              class="absolute right-2.5 text-xs font-extrabold text-bcc-black px-1 cursor-pointer"
+            >
+              ▾
+            </button>
+          </div>
+
+          <div
+            id="neighborhoodDropdownMenu"
+            role="listbox"
+            class="hidden absolute left-0 right-0 top-full mt-1 max-h-64 overflow-y-auto bcc-scroll bg-bcc-white border-2 border-bcc-black shadow-editorial z-30 divide-y divide-bcc-black/10"
+          ></div>
+        </div>
+
+        <div class="md:col-span-2">
+          <label for="timingFilter" class="sr-only">Filter by timing or schedule</label>
+          <select
+            id="timingFilter"
+            class="w-full px-3 py-2.5 text-sm font-bold bg-bcc-cream/45 border-2 border-bcc-black text-bcc-black focus:outline-none focus:bg-bcc-white focus:border-bcc-red cursor-pointer"
+          >
+            <option value="ALL">Anytime (June–Sept.)</option>
+            <option value="DAILY">Daily / Open Often</option>
+            <option value="JUNE">June Highlights</option>
+            <option value="JULY">July Highlights</option>
+            <option value="AUG_SEPT">August &amp; September</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-4 flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <button
+            type="button"
+            id="nearMeBtn"
+            class="flex-1 py-2.5 px-3 bg-bcc-white text-bcc-black border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-cream transition-colors cursor-pointer whitespace-nowrap"
+          >
+            ★ Near Me
+          </button>
+          <button
+            type="button"
+            id="generateSurpriseBtn"
+            class="flex-1 py-2.5 px-3 bg-bcc-red text-white border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-red-hover transition-colors cursor-pointer whitespace-nowrap"
+          >
+            ✦ Surprise Itinerary
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pt-3 border-t border-bcc-black/15">
+        <div id="categoryPills" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Event categories"></div>
+
+        <div class="flex items-center justify-between lg:justify-end gap-3 shrink-0">
+          <span id="resultsCountLabel" class="text-xs font-extrabold uppercase tracking-wider text-bcc-muted">
+            Showing 101 of 101
+          </span>
+
+          <div class="inline-flex border-2 border-bcc-black bg-bcc-white" role="group" aria-label="Layout view mode">
+            <button
+              type="button"
+              data-view="split"
+              onclick="setViewMode('split')"
+              class="view-mode-btn px-2.5 py-1.5 text-xs font-extrabold uppercase tracking-wider bg-bcc-black text-white cursor-pointer"
+            >
+              Map + List
+            </button>
+            <button
+              type="button"
+              data-view="grid"
+              onclick="setViewMode('grid')"
+              class="view-mode-btn px-2.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-bcc-black hover:bg-bcc-cream cursor-pointer border-l border-bcc-black"
+            >
+              Cards Only
+            </button>
+            <button
+              type="button"
+              data-view="map"
+              onclick="setViewMode('map')"
+              class="view-mode-btn px-2.5 py-1.5 text-xs font-extrabold uppercase tracking-wider text-bcc-black hover:bg-bcc-cream cursor-pointer border-l border-bcc-black"
+            >
+              Map Only
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="splitWorkspaceSection" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div id="splitContainer" class="grid grid-cols-1 lg:grid-cols-12 border-2 border-bcc-black bg-bcc-white shadow-editorial">
+      <div
+        id="sidebarPane"
+        class="lg:col-span-5 xl:col-span-4 border-b-2 lg:border-b-0 lg:border-r-2 border-bcc-black flex flex-col h-[540px] lg:h-[680px]"
+      >
+        <div class="px-4 py-3 bg-bcc-black text-bcc-white flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 bg-bcc-red inline-block"></span>
+            <h2 class="text-xs font-extrabold uppercase tracking-[0.14em] font-grotesque">
+              Things To Do Directory
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="resetAllFilters()"
+            class="text-[11px] font-bold uppercase tracking-wider text-bcc-cream hover:text-bcc-red underline cursor-pointer"
+          >
+            Reset Filters
+          </button>
+        </div>
+
+        <div id="sidebarListings" class="bcc-scroll overflow-y-auto flex-1 divide-y divide-bcc-black/15 bg-bcc-white"></div>
+      </div>
+
+      <div id="mapPane" class="lg:col-span-7 xl:col-span-8 relative h-[460px] sm:h-[540px] lg:h-[680px] bg-bcc-cream">
+        <div id="chicagoMap" class="w-full h-full z-10"></div>
+
+        <div class="hidden sm:flex items-center gap-2 absolute bottom-4 left-4 z-20 bg-bcc-black text-bcc-white px-3 py-2 border border-bcc-white text-xs font-semibold shadow-editorial-sm pointer-events-none">
+          <span class="text-bcc-red font-extrabold">★</span>
+          <span>Click any six-pointed star to inspect details, stories &amp; route stops</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="directory-grid-section" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-14">
+    <div id="editorialGridContainer" class="space-y-8"></div>
+  </section>
+
+  <footer class="bg-bcc-cream border-t-2 border-bcc-black overflow-x-hidden">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="w-full max-w-full bg-bcc-white border-2 border-bcc-black p-6 sm:p-8 lg:p-10 shadow-editorial mb-8 box-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+          <div class="lg:col-span-7 min-w-0 space-y-3">
+            <div class="inline-flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 bg-bcc-black text-bcc-white text-[10px] font-extrabold uppercase tracking-[0.16em] font-grotesque">
+                Chicago Explained
+              </span>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-bcc-red font-grotesque">
+                Your Guide To Navigating Chicago
+              </span>
+            </div>
+
+            <h2 class="font-grotesque text-3xl sm:text-4xl font-extrabold text-bcc-black leading-tight">
+              Need help navigating Chicago? Start with Chicago Explained.
+            </h2>
+
+            <p class="text-sm sm:text-base text-bcc-ink leading-relaxed">
+              From how neighborhood boundaries and CTA quirks work to free summer perks, local rules, and hidden spots across town, <strong>Chicago Explained</strong> breaks down the city so you can explore like a local. Subscribe to Block Club Chicago to support independent neighborhood reporting and get fresh guides delivered to your inbox.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 min-w-0 bg-bcc-cream border-2 border-bcc-black p-5 sm:p-6">
+            <h3 class="font-grotesque text-xl font-bold text-bcc-black mb-1.5">
+              Subscribe For Free Guides &amp; Local News
+            </h3>
+            <p class="text-xs text-bcc-muted mb-3.5">
+              Get weekly neighborhood guides and Chicago Explained dispatches from our newsroom.
+            </p>
+            <form id="explainedSubscribeForm" class="space-y-2.5">
+              <label for="explainedEmailInput" class="sr-only">Email address</label>
+              <input
+                id="explainedEmailInput"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="w-full px-3.5 py-2.5 text-sm bg-bcc-white border-2 border-bcc-black text-bcc-black focus:outline-none focus:border-bcc-red"
+              />
+              <div class="flex flex-col sm:flex-row gap-2">
+                <button
+                  type="submit"
+                  class="flex-1 py-2.5 px-4 bg-bcc-red text-white border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-red-hover transition-colors cursor-pointer"
+                >
+                  Subscribe Free
+                </button>
+                <button
+                  type="button"
+                  onclick="openConversionModal('membership')"
+                  class="flex-1 py-2.5 px-4 bg-bcc-black text-white border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-white hover:text-bcc-black transition-colors cursor-pointer"
+                >
+                  Become A Member
+                </button>
+              </div>
+            </form>
+            <p id="explainedSubscribeStatus" class="hidden mt-2.5 text-xs font-bold text-bcc-green"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-bcc-muted border-t border-bcc-black/20 pt-6">
+        <p>
+          <strong>Note:</strong> Always check event websites or call/email ahead before heading out — hours, free days, and resident requirements are subject to change.
+        </p>
+        <p class="font-bold text-bcc-black">
+          © Block Club Chicago Summer Guide
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="bucketListDrawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div onclick="closeBucketListDrawer()" class="fixed inset-0 bg-bcc-black/65 transition-opacity"></div>
+
+    <div class="fixed inset-y-0 right-0 max-w-full flex pl-8 sm:pl-12">
+      <div class="w-screen max-w-lg bg-bcc-white border-l-2 border-bcc-black shadow-2xl flex flex-col h-full">
+        <div class="px-5 py-4 bg-bcc-black text-bcc-white flex items-center justify-between border-b-2 border-bcc-black shrink-0">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-[0.16em] text-bcc-red block font-grotesque">
+              Schedule &amp; Route Builder
+            </span>
+            <h2 id="drawerTitle" class="font-grotesque text-2xl font-bold leading-tight">
+              My Chicago Summer Itinerary
+            </h2>
+          </div>
+          <button
+            type="button"
+            onclick="closeBucketListDrawer()"
+            aria-label="Close itinerary drawer"
+            class="w-9 h-9 border border-white/40 text-white hover:bg-bcc-red hover:border-bcc-red flex items-center justify-center font-bold cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="px-5 py-3 bg-bcc-cream border-b-2 border-bcc-black shrink-0 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="itineraryStartTime" class="text-xs font-extrabold uppercase tracking-wider text-bcc-black">
+              Start Time:
+            </label>
+            <select
+              id="itineraryStartTime"
+              class="px-2.5 py-1.5 text-xs font-bold bg-bcc-white border border-bcc-black text-bcc-black cursor-pointer"
+            >
+              <option value="540">9:00 AM</option>
+              <option value="600" selected>10:00 AM</option>
+              <option value="660">11:00 AM</option>
+              <option value="720">12:00 PM</option>
+              <option value="840">2:00 PM</option>
+              <option value="960">4:00 PM</option>
+              <option value="1080">6:00 PM</option>
+            </select>
+
+            <button
+              type="button"
+              onclick="generateSurpriseItinerary()"
+              class="px-2.5 py-1.5 bg-bcc-red text-white text-[11px] font-extrabold uppercase tracking-wider hover:bg-bcc-red-hover cursor-pointer"
+            >
+              ✦ Surprise Route
+            </button>
+          </div>
+          <p id="routeSummaryText" class="text-[11px] text-bcc-muted font-medium">
+            Add stops to build a timed day schedule and draw a dashed route line across the map.
+          </p>
+        </div>
+
+        <div id="bucketListBody" class="bcc-scroll flex-1 overflow-y-auto p-5 space-y-4 bg-bcc-cream/35"></div>
+
+        <div class="p-4 bg-bcc-cream border-t-2 border-bcc-black flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <button
+            type="button"
+            id="copyItineraryBtn"
+            onclick="copyItinerarySchedule()"
+            class="px-3.5 py-2 bg-bcc-white text-bcc-black border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-black hover:text-white transition-colors cursor-pointer"
+          >
+            Copy Schedule
+          </button>
+          <button
+            type="button"
+            id="clearSavedBtn"
+            onclick="clearAllSaved()"
+            class="px-3.5 py-2 bg-bcc-white text-bcc-red border border-bcc-red text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-red hover:text-white transition-colors cursor-pointer"
+          >
+            Clear All
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div onclick="closeDetailModal()" class="fixed inset-0 bg-bcc-black/70"></div>
+    <div class="relative z-10 w-full max-w-2xl bg-bcc-white border-2 border-bcc-black shadow-editorial max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3.5 bg-bcc-black text-bcc-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span id="modalCategoryBadge" class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-white bg-bcc-red font-grotesque">
+            Category
+          </span>
+          <span id="modalNeighborhoodLabel" class="text-xs font-bold uppercase tracking-wider text-bcc-cream font-grotesque">
+            Neighborhood
+          </span>
+        </div>
+        <button
+          type="button"
+          onclick="closeDetailModal()"
+          aria-label="Close modal"
+          class="text-white hover:text-bcc-red font-bold text-lg leading-none px-1.5 cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="bcc-scroll overflow-y-auto p-5 sm:p-6 space-y-4">
+        <div id="modalImageWrap" class="hidden border border-bcc-black overflow-hidden bg-bcc-cream">
+          <img id="modalImage" src="" alt="" class="w-full max-h-72 object-cover" />
+          <p id="modalCaption" class="px-3 py-2 text-xs text-bcc-muted bg-bcc-cream border-t border-bcc-black/15"></p>
+        </div>
+
+        <h2 id="modalTitle" class="font-grotesque text-2xl sm:text-3xl font-extrabold text-bcc-black leading-tight"></h2>
+        <p id="modalDescription" class="text-sm sm:text-base text-bcc-ink leading-relaxed"></p>
+
+        <div class="bg-bcc-cream border border-bcc-black p-4 space-y-2 text-xs sm:text-sm">
+          <div><strong class="uppercase tracking-wider text-[11px]">When:</strong> <span id="modalWhen"></span></div>
+          <div><strong class="uppercase tracking-wider text-[11px]">Where:</strong> <span id="modalWhere"></span></div>
+        </div>
+
+        <div id="modalStoryBox" class="bg-bcc-cream/70 border-l-4 border-bcc-red p-4">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-bcc-red block mb-1 font-grotesque">
+            Related Block Club Chicago Reporting
+          </span>
+          <a id="modalStoryLink" href="#" target="_blank" rel="noopener noreferrer" class="font-grotesque text-lg font-bold text-bcc-black hover:text-bcc-red underline"></a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-2">
+          <button
+            type="button"
+            id="modalSaveBtn"
+            class="px-4 py-2.5 border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-colors"
+          >
+            <span id="modalSaveBtnText">Save To My List</span>
+          </button>
+
+          <button
+            type="button"
+            id="modalCalendarBtn"
+            class="px-4 py-2.5 bg-bcc-cream text-bcc-black border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-black hover:text-white cursor-pointer transition-colors"
+          >
+            + Add To Calendar
+          </button>
+
+          <a
+            id="modalWebsiteLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 bg-bcc-black text-bcc-white border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-red hover:border-bcc-red transition-colors"
+          >
+            Event Website ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="conversionModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="conversionModalTitle">
+    <div onclick="closeConversionModal()" class="fixed inset-0 bg-bcc-black/70"></div>
+    <div class="relative z-10 w-full max-w-lg bg-bcc-white border-2 border-bcc-black shadow-editorial overflow-hidden">
+      <div class="px-5 py-4 bg-bcc-black text-bcc-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 border border-white flex items-center justify-center font-grotesque font-extrabold text-base">B</span>
+          <h2 id="conversionModalTitle" class="font-grotesque text-xl font-bold">Support Block Club Chicago</h2>
+        </div>
+        <button type="button" onclick="closeConversionModal()" aria-label="Close modal" class="text-white hover:text-bcc-red font-bold text-lg cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p id="conversionModalCopy" class="text-sm text-bcc-ink leading-relaxed">
+          Independent, reader-funded neighborhood journalism keeps guides like this free for everyone in Chicago.
+        </p>
+
+        <form id="conversionModalForm" class="space-y-3">
+          <div>
+            <label for="modalEmail" class="block text-xs font-extrabold uppercase tracking-wider mb-1">Email Address</label>
+            <input id="modalEmail" type="email" required placeholder="neighbor@blockclubchicago.org" class="w-full px-3.5 py-2 text-sm border-2 border-bcc-black focus:outline-none focus:border-bcc-red" />
+          </div>
+          <div>
+            <label for="modalBeat" class="block text-xs font-extrabold uppercase tracking-wider mb-1">Favorite Neighborhood Beat</label>
+            <select id="modalBeat" class="w-full px-3.5 py-2 text-sm font-bold border-2 border-bcc-black bg-bcc-cream/40 focus:outline-none focus:border-bcc-red">
+              <option value="Citywide Summer Dispatch">Citywide Summer Dispatch</option>
+              <option value="North Side & Lakefront">North Side &amp; Lakefront</option>
+              <option value="West Side & Humboldt/Garfield">West Side &amp; Humboldt/Garfield</option>
+              <option value="Pilsen, Little Village & Chinatown">Pilsen, Little Village &amp; Chinatown</option>
+              <option value="South Side, Hyde Park & Beverly">South Side, Hyde Park &amp; Beverly</option>
+            </select>
+          </div>
+          <button type="submit" id="conversionSubmitBtn" class="w-full py-2.5 px-4 bg-bcc-red text-white text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-red-hover cursor-pointer">
+            Join Block Club Chicago
+          </button>
+        </form>
+
+        <p id="conversionModalFeedback" class="hidden text-xs font-bold text-bcc-green bg-bcc-cream p-3 border border-bcc-green"></p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none bg-bcc-black text-bcc-white border-2 border-bcc-red px-4 py-3 text-xs font-bold shadow-editorial max-w-sm"
+  ></div>
+
+  <script>
+    const CATEGORY_META = {
+      "Parks & Gardens": { color: "#16A34A", badgeBg: "bg-[#16A34A]/15 text-[#14532D] border-[#16A34A]/45", durationMins: 90 },
+      "Beaches & Waterfront": { color: "#0095FF", badgeBg: "bg-[#0095FF]/15 text-[#034C81] border-[#0095FF]/45", durationMins: 120 },
+      "Festivals & Markets": { color: "#FF3B00", badgeBg: "bg-[#FF3B00]/15 text-[#9E2400] border-[#FF3B00]/45", durationMins: 120 },
+      "Music & Performance": { color: "#8B2BFF", badgeBg: "bg-[#8B2BFF]/15 text-[#4C119E] border-[#8B2BFF]/45", durationMins: 90 },
+      "Museums & Tours": { color: "#FF9900", badgeBg: "bg-[#FF9900]/15 text-[#8A4F00] border-[#FF9900]/45", durationMins: 90 },
+      "Fitness & Recreation": { color: "#00C4B4", badgeBg: "bg-[#00C4B4]/15 text-[#005C54] border-[#00C4B4]/45", durationMins: 75 }
+    };
+
+    const STORAGE_KEY = "bcc_summer_itinerary_v1";
+
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [1, 14, 42];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [1, 14, 42];
+      } catch (e) {
+        return [1, 14, 42];
+      }
+    }
+
+    function persistSaved() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedIds));
+      } catch (e) {}
+    }
+
+    const state = {
+      search: "",
+      neighborhood: "ALL",
+      timing: "ALL",
+      category: "ALL",
+      nearMeActive: false,
+      userCoords: null,
+      viewMode: "split",
+      activeId: null,
+      savedIds: loadSavedIds(),
+      startMinutes: 600
+    };
+
+    const SUMMER_ACTIVITIES = [
+      { id: 1, name: "Osaka Garden in Jackson Park", neighborhood: "Woodlawn", category: "Parks & Gardens", lat: 41.7848, lng: -87.5829, when: "Daily, 6 a.m.–11 p.m. (weather permitting)", address: "6400 S. Stony Island Ave.", description: "Stroll across arched bridges, waterfalls, and tranquil paths inside this historic Japanese-inspired garden on the Wooded Island.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2023/06/Osaka-Garden-Jackson-Park.jpg", caption: "Osaka Garden offers a quiet refuge inside Jackson Park.", website: "https://www.chicagoparkdistrict.com/parks-facilities/osaka-garden", storyTitle: "How Jackson Park's Osaka Garden Became A South Side Sanctuary", storyUrl: "https://blockclubchicago.org/tag/woodlawn/" },
+      { id: 2, name: "Big Marsh Park Bike & Nature Trails", neighborhood: "South Deering", category: "Fitness & Recreation", lat: 41.6828, lng: -87.5718, when: "Daily, 6 a.m.–9 p.m.", address: "11559 S. Stony Island Ave.", description: "Explore pump tracks, mountain bike trails, birding boardwalks, and reclaimed industrial wetlands on the Far Southeast Side.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2023/07/Big-Marsh-Park-Chicago.jpg", caption: "Big Marsh Park blends outdoor adventure with restored wetlands.", website: "https://www.chicagoparkdistrict.com/parks-facilities/big-marsh-park", storyTitle: "Inside Big Marsh Park's Transformation From Slag Heap To Nature Hub", storyUrl: "https://blockclubchicago.org/tag/south-deering/" },
+      { id: 3, name: "Millennium Park Summer Film Series", neighborhood: "The Loop", category: "Music & Performance", lat: 41.8826, lng: -87.6226, when: "Select Tuesday evenings, June–August at 6:30 p.m.", address: "201 E. Randolph St.", description: "Catch classic movies and crowd-pleasers projected onto the giant screen at Jay Pritzker Pavilion.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2023/06/Millennium-Park-Pritzker-Pavilion.jpg", caption: "Jay Pritzker Pavilion hosts summer evenings in Millennium Park.", website: "https://www.chicago.gov/city/en/depts/dca/supp_info/millennium_park.html", storyTitle: "What To Know For Summer Nights In Millennium Park", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+      { id: 4, name: "Grant Park Music Festival Concerts", neighborhood: "The Loop", category: "Music & Performance", lat: 41.8829, lng: -87.6222, when: "Select Wednesdays, Fridays & Saturdays, June–August", address: "Jay Pritzker Pavilion, 201 E. Randolph St.", description: "Hear symphonic and choral performances in the open air with Chicago's skyline rising behind the stage.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2023/06/Millennium-Park-Pritzker-Pavilion.jpg", caption: "Grant Park Music Festival performances bring live music to Jay Pritzker Pavilion.", website: "https://www.grantparkmusicfestival.com/", storyTitle: "Chicago's Free Outdoor Symphony Season Returns To Grant Park", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+      { id: 5, name: "12th Street Beach", neighborhood: "Near South Side", category: "Beaches & Waterfront", lat: 41.8673, lng: -87.6095, when: "Beach season daily; lifeguards on duty 11 a.m.–7 p.m.", address: "1200 S. Linn White Dr.", description: "Swim and sunbathe along Lake Michigan with sweeping views of the downtown skyline and Northerly Island.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/12th-street-beach", storyTitle: "Hit The Lakefront: Tips For A Safe Day At Chicago Beaches", storyUrl: "https://blockclubchicago.org/tag/near-south-side/" },
+      { id: 6, name: "Promontory Point & Point Beach", neighborhood: "Hyde Park", category: "Beaches & Waterfront", lat: 41.7946, lng: -87.5798, when: "Daily, 6 a.m.–11 p.m.", address: "5491 S. Promontory Dr.", description: "Pack a picnic, jump into the lake off the limestone seawall, or walk the shoreline path around the peninsula.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2024/02/022324-Promontory-Point-Hyde-Park-Colin-Boyle-5420-1024x683.jpg", caption: "Waves from Lake Michigan crash onto Promontory Point in Hyde Park on Feb. 23, 2024.", website: "https://www.chicagoparkdistrict.com/parks-facilities/burnham-park-promontory-point", storyTitle: "Why Promontory Point Keeps Drawing Neighbors Back To The Water", storyUrl: "https://blockclubchicago.org/tag/hyde-park/" },
+      { id: 7, name: "Chicago Greeter Free Neighborhood Tours", neighborhood: "The Loop", category: "Museums & Tours", lat: 41.8842, lng: -87.6285, when: "By reservation throughout summer", address: "78 E. Washington St. (Chicago Cultural Center)", description: "Pair up with a trained local volunteer for a free, customized walk through Chicago neighborhoods and cultural landmarks.", image: "", caption: "", website: "https://www.choosechicago.com/chicago-greeter/", storyTitle: "Play Tourist In Your Own City With Chicago Greeter Tours", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+      { id: 8, name: "Pilsen Community Garden Stroll", neighborhood: "Pilsen", category: "Parks & Gardens", lat: 41.8569, lng: -87.6612, when: "Open select hours; check neighborhood calendar", address: "18th Street & Peoria Street area, Pilsen", description: "Visit vibrant community green spaces tended by neighbors growing vegetables, herbs, and flowers in Pilsen.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2018/08/IMG_0024-e1534255680201.jpg", caption: "Every summer, Pilsen residents are treated to Isabel Hernandez's home garden that includes 145 plants.", website: "https://blockclubchicago.org/tag/pilsen/", storyTitle: "How Pilsen's Community Gardens Keep Growing After Three Decades", storyUrl: "https://blockclubchicago.org/tag/pilsen/" },
+      { id: 9, name: "South Works Shoreline & Perch Fishing", neighborhood: "South Chicago", category: "Beaches & Waterfront", lat: 41.7376, lng: -87.5356, when: "Daily daylight & evening hours", address: "8900 S. Lake Shore Dr. area", description: "Take in wide-open lake views and spot anglers along the historic South Works lakefront.", image: "", caption: "", website: "https://blockclubchicago.org/tag/south-chicago/", storyTitle: "Anglers Cast For Perch Along The Former South Works Lakefront", storyUrl: "https://blockclubchicago.org/tag/south-chicago/" },
+      { id: 10, name: "Secret Chicago River Shows in Avondale", neighborhood: "Avondale", category: "Music & Performance", lat: 41.9395, lng: -87.7115, when: "Select summer dates along the Chicago River", address: "North Branch Chicago River, Avondale", description: "Catch pop-up music and riverside gatherings tucked along the North Branch in Avondale.", image: "", caption: "", website: "https://blockclubchicago.org/tag/avondale/", storyTitle: "Inside Avondale's Pop-Up Shows Along The Chicago River", storyUrl: "https://blockclubchicago.org/tag/avondale/" },
+      { id: 11, name: "Beverly Porch Concert Series", neighborhood: "Beverly", category: "Music & Performance", lat: 41.7165, lng: -87.6768, when: "Select summer afternoons & evenings", address: "Beverly neighborhood porches & avenues", description: "Wander tree-lined Beverly blocks and listen to local musicians perform from front porches.", image: "", caption: "", website: "https://blockclubchicago.org/tag/beverly/", storyTitle: "Front Porches Turn Into Neighborhood Stages Across Beverly", storyUrl: "https://blockclubchicago.org/tag/beverly/" },
+      { id: 12, name: "Kenwood Historic Walk & Lakefront", neighborhood: "Kenwood", category: "Museums & Tours", lat: 41.8124, lng: -87.5956, when: "Daily self-guided walk", address: "E. 47th St. & S. Lake Park Ave.", description: "Explore grand historic homes, leafy boulevards, and nearby lakefront paths in Kenwood.", image: "", caption: "", website: "https://blockclubchicago.org/tag/kenwood/", storyTitle: "Walking Kenwood's Historic Blocks And Layered Past", storyUrl: "https://blockclubchicago.org/tag/kenwood/" },
+      { id: 13, name: "Humboldt Park Lagoon & Prairie Walk", neighborhood: "Humboldt Park", category: "Parks & Gardens", lat: 41.9022, lng: -87.7024, when: "Daily, 6 a.m.–11 p.m.", address: "1440 N. Humboldt Dr.", description: "Walk around the historic boathouse and lagoon, relax under mature shade trees, and explore the park's natural areas.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/humboldt-park", storyTitle: "Summer Days Around Humboldt Park's Lagoon And Fieldhouse", storyUrl: "https://blockclubchicago.org/tag/humboldt-park/" },
+      { id: 14, name: "Logan Square Farmers Market Stroll", neighborhood: "Logan Square", category: "Festivals & Markets", lat: 41.9233, lng: -87.7058, when: "Sundays, 9 a.m.–3 p.m. (June–October)", address: "2507 N. Kedzie Blvd.", description: "Browse local produce stands, flowers, and community energy along Logan Square Boulevard.", image: "", caption: "", website: "https://logan-square-farmers-market.com/", storyTitle: "How Logan Square's Farmers Market Anchors Sunday Mornings", storyUrl: "https://blockclubchicago.org/tag/logan-square/" },
+      { id: 15, name: "606 Trail Sunset Walk or Bike Ride", neighborhood: "Wicker Park", category: "Fitness & Recreation", lat: 41.9125, lng: -87.6845, when: "Daily, 6 a.m.–11 p.m.", address: "1800 N. Milwaukee Ave. (Bloomingdale Trail)", description: "Head up to the elevated 2.7-mile trail for views across Wicker Park, Bucktown, Logan Square, and Humboldt Park.", image: "", caption: "", website: "https://www.the606.org/", storyTitle: "Life Along The 606 From Bucktown To Humboldt Park", storyUrl: "https://blockclubchicago.org/tag/wicker-park/" },
+      { id: 16, name: "Garfield Park Conservatory & Grounds", neighborhood: "Garfield Park", category: "Parks & Gardens", lat: 41.8861, lng: -87.7178, when: "Check current free-entry hours & reservations", address: "300 N. Central Park Ave.", description: "Wander lush indoor glasshouses and outdoor gardens at one of the nation's largest conservatories.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2026/04/043026-Garfield-Park-Conservatory-Childrens-Colin-Boyle-4907-1024x682.jpg", caption: "Jade from Beidler Elementary School play before the ribbon is cut for the Elizabeth Morse Genius Children’s Garden at the Garfield Park Conservatory and Gardens on April 30, 2026.", website: "https://garfieldconservatory.org/", storyTitle: "Inside Garfield Park Conservatory's Tropical & Desert Rooms", storyUrl: "https://blockclubchicago.org/tag/garfield-park/" },
+      { id: 17, name: "Lincoln Park Zoo", neighborhood: "Lincoln Park", category: "Museums & Tours", lat: 41.9211, lng: -87.6336, when: "Daily, 8 a.m.–5 p.m. (free admission year-round)", address: "2001 N. Clark St.", description: "Visit animal habitats, nature boardwalks, and garden paths across 49 acres in Lincoln Park.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2026/04/Rhino-Calf-Image-1-1024x576.png", caption: "Hazina, the Lincoln Park Zoo's one-month-old eastern black rhinoceros, was introduced to the public on Wednesday, April 29, 2026.", website: "https://www.lpzoo.org/", storyTitle: "What's New At Lincoln Park Zoo For Summer Visitors", storyUrl: "https://blockclubchicago.org/tag/lincoln-park/" },
+      { id: 18, name: "Chinatown Square & Ping Tom Memorial Park", neighborhood: "Armour Square", category: "Parks & Gardens", lat: 41.8535, lng: -87.6339, when: "Daily, 6 a.m.–11 p.m.", address: "300 W. 19th St.", description: "Take in riverfront views, pagoda architecture, and open lawns along the South Branch of the Chicago River.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/ping-tom-thomas-memorial-park", storyTitle: "Riverfront Gathering Spots Shaping Chinatown And Armour Square", storyUrl: "https://blockclubchicago.org/tag/chinatown/" },
+      { id: 19, name: "Montrose Beach & Montrose Bird Sanctuary", neighborhood: "Uptown", category: "Beaches & Waterfront", lat: 41.9655, lng: -87.6392, when: "Daily, 6 a.m.–11 p.m.", address: "4400 N. Simonds Dr.", description: "Walk the dune habitat at the Magic Hedge bird sanctuary, relax on the wide sandy beach, or stroll the lakefront trail.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2026/05/050526-Willets-Montrose-Beach-Colin-Boyle-9571-1024x682.jpg", caption: "Willets fly above Lake Michigan at Montrose Beach in Uptown on May 5, 2026.", website: "https://www.chicagoparkdistrict.com/parks-facilities/montrose-beach", storyTitle: "Why Birders And Beachgoers Love Uptown's Montrose Point", storyUrl: "https://blockclubchicago.org/tag/uptown/" },
+      { id: 20, name: "Millennium Park Summer Music Series", neighborhood: "The Loop", category: "Music & Performance", lat: 41.8825, lng: -87.6227, when: "Select Mondays & Thursdays, June–August", address: "201 E. Randolph St.", description: "Enjoy outdoor concerts spanning soul, jazz, indie, and global rhythms at Jay Pritzker Pavilion.", image: "", caption: "", website: "https://www.chicago.gov/city/en/depts/dca/supp_info/millennium_park.html", storyTitle: "Summer Concerts Return To Millennium Park's Pritzker Pavilion", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+      { id: 21, name: "Lurie Garden Stroll", neighborhood: "The Loop", category: "Parks & Gardens", lat: 41.8808, lng: -87.6213, when: "Daily, 6 a.m.–11 p.m.", address: "201 E. Randolph St.", description: "Walk the boardwalk and perennial plantings connecting Millennium Park to the Art Institute of Chicago.", image: "", caption: "", website: "https://www.luriegarden.org/", storyTitle: "Inside Lurie Garden's Four-Season Prairie Plantings", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+      { id: 22, name: "Buckingham Fountain & Grant Park Walk", neighborhood: "The Loop", category: "Parks & Gardens", lat: 41.8758, lng: -87.6189, when: "Daily water shows on the hour, 8 a.m.–11 p.m.", address: "301 S. Columbus Dr.", description: "Watch the iconic fountain's hourly water displays and take in views of the skyline across Grant Park.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2024/06/060524-Buckingham-Fountain-Colin-Boyle-6033-1024x682.jpg", caption: "Buckingham Fountain on June 5, 2024.", website: "https://www.chicagoparkdistrict.com/parks-facilities/buckingham-fountain", storyTitle: "Buckingham Fountain Kicks Off Another Summer Season In Grant Park", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+      { id: 23, name: "Chicago Cultural Center Exhibitions", neighborhood: "The Loop", category: "Museums & Tours", lat: 41.8837, lng: -87.6251, when: "Check current free gallery hours", address: "78 E. Washington St.", description: "Explore free contemporary art exhibitions, architectural mosaics, and the famous Tiffany dome across the street.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2024/04/040524-Cut-the-Tape-Cultural-Center-Colin-Boyle-1398-1024x683.jpg", caption: "The Grand Army of the Republic (G.A.R.) Hall and Rotunda at the Chicago Cultural Center on April 5, 2024.", website: "https://www.chicago.gov/city/en/depts/dca/supp_info/chicago_cultural_center.html", storyTitle: "Free Art & Architecture To See Inside The Chicago Cultural Center", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+      { id: 24, name: "North Avenue Beach", neighborhood: "Lincoln Park", category: "Beaches & Waterfront", lat: 41.9145, lng: -87.6276, when: "Beach season daily; lifeguards 11 a.m.–7 p.m.", address: "1600 N. Lake Shore Dr.", description: "Sunbathe, swim, or walk the lakefront path with classic views of downtown and Lincoln Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/north-avenue-beach", storyTitle: "Beachgoers Gather Along North Avenue Beach For Summer Sun", storyUrl: "https://blockclubchicago.org/tag/lincoln-park/" },
+      { id: 25, name: "Alfred Caldwell Lily Pool", neighborhood: "Lincoln Park", category: "Parks & Gardens", lat: 41.9195, lng: -87.6328, when: "Check seasonal garden hours", address: "125 W. Fullerton Dr.", description: "Step into a quiet prairie-style stone and water sanctuary tucked inside Lincoln Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/alfred-caldwell-lily-pool", storyTitle: "Why Lincoln Park's Lily Pool Feels Worlds Away From The City", storyUrl: "https://blockclubchicago.org/tag/lincoln-park/" },
+      { id: 26, name: "Lincoln Park Conservatory", neighborhood: "Lincoln Park", category: "Parks & Gardens", lat: 41.9251, lng: -87.6334, when: "Check free-entry hours & reservation policy", address: "2391 N. Stockton Dr.", description: "Tour historic Victorian glasshouses filled with palms, ferns, orchids, and seasonal blooms.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/lincoln-park-conservatory", storyTitle: "Strolling Through Lincoln Park Conservatory's Historic Glasshouses", storyUrl: "https://blockclubchicago.org/tag/lincoln-park/" },
+      { id: 27, name: "South Pond & Nature Boardwalk", neighborhood: "Lincoln Park", category: "Parks & Gardens", lat: 41.9168, lng: -87.6341, when: "Daily, 6 a.m.–11 p.m.", address: "2001 N. Clark St. area", description: "Walk the wave-shaped boardwalk over South Pond for skyline reflections and birdwatching.", image: "", caption: "", website: "https://www.lpzoo.org/", storyTitle: "Views From Lincoln Park's South Pond Boardwalk", storyUrl: "https://blockclubchicago.org/tag/lincoln-park/" },
+      { id: 28, name: "Oak Street Beach", neighborhood: "Gold Coast", category: "Beaches & Waterfront", lat: 41.9032, lng: -87.6238, when: "Beach season daily; lifeguards 11 a.m.–7 p.m.", address: "1000 N. Lake Shore Dr.", description: "Lounge by the water right next to the Gold Coast and Magnificent Mile lakefront path.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2025/06/062725-RisePilatesClub_23-1024x683.jpg", caption: "Participants perform pilates exercises during a free public class hosted by Rise Pilates Club at sunrise on Oak Street Beach in Chicago, Friday, June 27, 2025. Victor Hilitski for Block Club Chicago", website: "https://www.chicagoparkdistrict.com/parks-facilities/oak-street-beach", storyTitle: "Summer Days Along Oak Street Beach And The Lakefront Trail", storyUrl: "https://blockclubchicago.org/tag/gold-coast/" },
+      { id: 29, name: "Ohio Street Beach", neighborhood: "Streeterville", category: "Beaches & Waterfront", lat: 41.8932, lng: -87.6132, when: "Beach season daily; lifeguards 11 a.m.–7 p.m.", address: "600 N. Lake Shore Dr.", description: "Swim or relax on a sheltered cove beach east of Lake Shore Drive in Streeterville.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/ohio-street-beach", storyTitle: "What To Know About Swimming At Ohio Street Beach", storyUrl: "https://blockclubchicago.org/tag/streeterville/" },
+      { id: 30, name: "63rd Street Beach", neighborhood: "South Shore", category: "Beaches & Waterfront", lat: 41.7805, lng: -87.5724, when: "Beach season daily; lifeguards 11 a.m.–7 p.m.", address: "6300 S. Lake Shore Dr.", description: "Enjoy a lively South Side beach day with sandy shoreline, volleyball courts, and lake breezes.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/63rd-street-beach", storyTitle: "South Shore Neighbors Head To 63rd Street Beach All Summer", storyUrl: "https://blockclubchicago.org/tag/south-shore/" },
+      { id: 31, name: "Rainbow Beach Park", neighborhood: "South Shore", category: "Beaches & Waterfront", lat: 41.7586, lng: -87.5515, when: "Beach season daily; lifeguards 11 a.m.–7 p.m.", address: "3111 E. 77th St.", description: "Take in wide lakefront views, shoreline paths, and summer park space on the Southeast Side.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/rainbow-beach-park", storyTitle: "Exploring Rainbow Beach And The Southeast Lakefront", storyUrl: "https://blockclubchicago.org/tag/south-shore/" },
+      { id: 32, name: "Calumet Fisheries & Lakefront Walk", neighborhood: "South Chicago", category: "Museums & Tours", lat: 41.7294, lng: -87.5416, when: "Check seasonal hours before visiting", address: "3259 E. 95th St.", description: "Check out the iconic landmark along the Calumet River and nearby South Chicago lakefront spots.", image: "", caption: "", website: "https://blockclubchicago.org/tag/south-chicago/", storyTitle: "South Chicago Landmarks And Lakefront Roots", storyUrl: "https://blockclubchicago.org/tag/south-chicago/" },
+      { id: 33, name: "Steelworkers Park", neighborhood: "South Chicago", category: "Parks & Gardens", lat: 41.7399, lng: -87.5349, when: "Daily park hours", address: "8701 S. Lake Shore Dr.", description: "Take in sweeping views of Lake Michigan from a lakefront park built on former steel mill land.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2026/01/010226-Steelworkers-Park-Fishing-Colin-Boyle-5082-1024x682.jpg", caption: "Francisco fishes along the North Slip near Steelworkers Park in South Chicago on Jan. 2, 2026.", website: "https://www.chicagoparkdistrict.com/parks-facilities/steelworkers-park", storyTitle: "How Steelworkers Park Reclaimed A Historic South Chicago Shoreline", storyUrl: "https://blockclubchicago.org/tag/south-chicago/" },
+      { id: 34, name: "Douglas Park Lagoon & Grounds", neighborhood: "North Lawndale", category: "Parks & Gardens", lat: 41.8565, lng: -87.7007, when: "Daily, 6 a.m.–11 p.m.", address: "1401 S. Sacramento Dr.", description: "Enjoy wide lawns, athletic fields, walking paths, and summer gatherings in North Lawndale.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/douglas-park", storyTitle: "Summer Gatherings & Community Life In Douglass Park", storyUrl: "https://blockclubchicago.org/tag/north-lawndale/" },
+      { id: 35, name: "McKinley Park Lagoon & Trails", neighborhood: "McKinley Park", category: "Parks & Gardens", lat: 41.8294, lng: -87.6852, when: "Daily, 6 a.m.–11 p.m.", address: "2210 W. Pershing Rd.", description: "Walk around the central lagoon, shaded groves, and neighborhood paths in McKinley Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/mckinley-park", storyTitle: "Why McKinley Park Is A Year-Round Anchor For Southwest Side Neighbors", storyUrl: "https://blockclubchicago.org/tag/mckinley-park/" },
+      { id: 36, name: "Little Village 26th Street Stroll", neighborhood: "South Lawndale", category: "Festivals & Markets", lat: 41.8446, lng: -87.7068, when: "Daily outdoor strolling; check event dates", address: "W. 26th St. (Kedzie to Kostner)", description: "Experience the lively energy, murals, and neighborhood streetscape along Little Village's main corridor.", image: "", caption: "", website: "https://blockclubchicago.org/tag/little-village/", storyTitle: "Vibrant Traditions And Summer Life Along 26th Street In Little Village", storyUrl: "https://blockclubchicago.org/tag/little-village/" },
+      { id: 37, name: "Pilsen Murals Self-Guided Walk", neighborhood: "Pilsen", category: "Museums & Tours", lat: 41.8559, lng: -87.6656, when: "Daily outdoor viewing", address: "16th St., 18th St. & nearby Pilsen alleys", description: "Walk through Pilsen to see bold public murals celebrating art, history, and neighborhood pride.", image: "", caption: "", website: "https://blockclubchicago.org/tag/pilsen/", storyTitle: "The Stories Behind Pilsen's Iconic Neighborhood Murals", storyUrl: "https://blockclubchicago.org/tag/pilsen/" },
+      { id: 38, name: "Harrison Park", neighborhood: "Pilsen", category: "Parks & Gardens", lat: 41.8554, lng: -87.6745, when: "Daily, 6 a.m.–11 p.m.", address: "1824 S. Wood St.", description: "Relax on open green space, play basketball or soccer, and enjoy summer afternoons in Pilsen.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/harrison-park", storyTitle: "Community Sports And Summer Days At Pilsen's Harrison Park", storyUrl: "https://blockclubchicago.org/tag/pilsen/" },
+      { id: 39, name: "Wicker Park & Farmers Market", neighborhood: "Wicker Park", category: "Festivals & Markets", lat: 41.9088, lng: -87.6789, when: "Sundays, 8 a.m.–2 p.m. (June–October)", address: "1425 N. Damen Ave.", description: "Browse local vendors, music, and shaded park benches right at Damen, Milwaukee, and North.", image: "", caption: "", website: "https://www.wickerparkbucktown.com/", storyTitle: "Sunday Mornings In Wicker Park As Farmers Market Season Rolls On", storyUrl: "https://blockclubchicago.org/tag/wicker-park/" },
+      { id: 40, name: "Bucktown / 606 Churchill Field Park", neighborhood: "Bucktown", category: "Parks & Gardens", lat: 41.9141, lng: -87.6762, when: "Daily, 6 a.m.–11 p.m.", address: "1825 N. Damen Ave.", description: "Take a break along the 606 trail with open lawns, playground space, and neighborhood views.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/churchill-field-park", storyTitle: "Neighborhood Hangouts Along The 606 In Bucktown", storyUrl: "https://blockclubchicago.org/tag/bucktown/" },
+      { id: 41, name: "Logan Square Monument & Boulevards", neighborhood: "Logan Square", category: "Museums & Tours", lat: 41.9228, lng: -87.7069, when: "Daily outdoor walk", address: "3150 W. Logan Blvd.", description: "Stroll the Illinois Centennial Monument plaza and tree-lined boulevards connecting Logan Square.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/logan-square", storyTitle: "Exploring Logan Square's Historic Boulevards And Public Squares", storyUrl: "https://blockclubchicago.org/tag/logan-square/" },
+      { id: 42, name: "Palmer Square Park", neighborhood: "Logan Square", category: "Parks & Gardens", lat: 41.9209, lng: -87.6967, when: "Daily, 6 a.m.–11 p.m.", address: "2200 N. Kedzie Blvd.", description: "Spread out a blanket under big trees around Logan Square's classic circular boulevard park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/palmer-square-park", storyTitle: "Lazy Summer Afternoons Under The Trees At Palmer Square", storyUrl: "https://blockclubchicago.org/tag/logan-square/" },
+      { id: 43, name: "Riis Park", neighborhood: "Belmont Cragin", category: "Fitness & Recreation", lat: 41.9347, lng: -87.7647, when: "Daily, 6 a.m.–11 p.m.", address: "6100 W. Fullerton Ave.", description: "Enjoy expansive fields, walking paths, and open space on the Northwest Side.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/riis-jacob-park", storyTitle: "Summer Recreation & Community Space At Riis Park", storyUrl: "https://blockclubchicago.org/tag/belmont-cragin/" },
+      { id: 44, name: "Portage Park", neighborhood: "Portage Park", category: "Fitness & Recreation", lat: 41.9539, lng: -87.7645, when: "Daily, 6 a.m.–11 p.m.", address: "4100 N. Long Ave.", description: "Explore one of the Northwest Side's largest parks with walking paths, lawns, and community fields.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2024/08/IMG_5090-1024x683.jpg", caption: "The Portage Park playground as seen Aug. 14, 2024.", website: "https://www.chicagoparkdistrict.com/parks-facilities/portage-park", storyTitle: "Why Portage Park Is A Summer Hub For Northwest Side Families", storyUrl: "https://blockclubchicago.org/tag/portage-park/" },
+      { id: 45, name: "Gompers Park & Chicago River Trail", neighborhood: "North Park", category: "Parks & Gardens", lat: 41.9749, lng: -87.7359, when: "Daily, 6 a.m.–11 p.m.", address: "4222 W. Foster Ave.", description: "Walk along the North Branch of the Chicago River, lagoon, and shaded park groves in North Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/gompers-samuel-park", storyTitle: "Riverfront Trails And Quiet Corners At Gompers Park", storyUrl: "https://blockclubchicago.org/tag/north-park/" },
+      { id: 46, name: "LaBagh Woods Forest Preserve", neighborhood: "Forest Glen", category: "Parks & Gardens", lat: 41.9845, lng: -87.7525, when: "Daily sunrise to sunset", address: "5300 N. Cicero Ave.", description: "Hike wooded trails along the North Branch Chicago River and spot wildlife in LaBagh Woods.", image: "", caption: "", website: "https://fpdcc.com/places/labagh-woods/", storyTitle: "Wooded Trails & Birding In LaBagh Woods", storyUrl: "https://blockclubchicago.org/tag/forest-glen/" },
+      { id: 47, name: "Edgewater / Osterman Beach (Hollywood Beach)", neighborhood: "Edgewater", category: "Beaches & Waterfront", lat: 41.9866, lng: -87.6542, when: "Beach season daily; lifeguards 11 a.m.–7 p.m.", address: "5800 N. Lake Shore Dr.", description: "Swim, sunbathe, and stroll the lakefront path along Edgewater's popular beach.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/osterman-hollywood-beach", storyTitle: "Summer Days At Kathy Osterman Beach In Edgewater", storyUrl: "https://blockclubchicago.org/tag/edgewater/" },
+      { id: 48, name: "Loyola Beach & Park", neighborhood: "Rogers Park", category: "Beaches & Waterfront", lat: 42.0114, lng: -87.6612, when: "Beach season daily; lifeguards 11 a.m.–7 p.m.", address: "1230 W. Greenleaf Ave.", description: "Enjoy a laid-back North Side beach day with shoreline views and lakeside park space in Rogers Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/loyola-park", storyTitle: "Rogers Park Beachgoers Soak Up Summer At Loyola Park", storyUrl: "https://blockclubchicago.org/tag/rogers-park/" },
+      { id: 49, name: "Indian Boundary Park & Lagoon", neighborhood: "West Ridge", category: "Parks & Gardens", lat: 42.0029, lng: -87.6948, when: "Daily, 6 a.m.–11 p.m.", address: "2500 W. Lunt Ave.", description: "Stroll around the lagoon, historic fieldhouse, and shaded lawns in West Ridge.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/indian-boundary-park", storyTitle: "Community Gatherings At West Ridge's Indian Boundary Park", storyUrl: "https://blockclubchicago.org/tag/west-ridge/" },
+      { id: 50, name: "Skokie Lagoons Canoe & Trail Access", neighborhood: "Forest Glen", category: "Fitness & Recreation", lat: 42.0495, lng: -87.7462, when: "Daily sunrise to sunset", address: "Willow Rd. & Forest Way area", description: "Walk or bike scenic trails winding around islands and lagoons in the Cook County Forest Preserves.", image: "", caption: "", website: "https://fpdcc.com/places/skokie-lagoons/", storyTitle: "Trails & Lagoons Along The North Branch Forest Preserves", storyUrl: "https://blockclubchicago.org/tag/forest-glen/" },
+      { id: 51, name: "Chicago Riverwalk West & Downtown Stroll", neighborhood: "The Loop", category: "Beaches & Waterfront", lat: 41.8868, lng: -87.6324, when: "Daily outdoor promenade", address: "Wacker Dr. along the main Chicago River", description: "Walk beside the river between bridges, take in downtown architecture, and watch river traffic pass by.", image: "", caption: "", website: "https://www.chicago.gov/city/en/depts/cdot/supp_info/chicago_riverwalk.html", storyTitle: "Walking The Chicago Riverwalk From Lakefront To West Loop", storyUrl: "https://blockclubchicago.org/tag/the-loop/" },
+      { id: 52, name: "Fulton Market & West Loop Art Walk", neighborhood: "West Loop", category: "Museums & Tours", lat: 41.8865, lng: -87.6512, when: "Daily self-guided walk", address: "Fulton Market St. & Morgan St.", description: "Spot street art, converted warehouses, and lively summer plazas across the West Loop.", image: "", caption: "", website: "https://blockclubchicago.org/tag/west-loop/", storyTitle: "How The West Loop And Fulton Market Keep Evolving", storyUrl: "https://blockclubchicago.org/tag/west-loop/" },
+      { id: 53, name: "Mary Bartelme Park", neighborhood: "West Loop", category: "Parks & Gardens", lat: 41.8832, lng: -87.6484, when: "Daily, 6 a.m.–11 p.m.", address: "115 S. Sangamon St.", description: "Unwind on terraced lawns, dog-friendly areas, and garden paths in the heart of the West Loop.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/mary-bartelme-park", storyTitle: "Green Space Amidst West Loop Growth At Mary Bartelme Park", storyUrl: "https://blockclubchicago.org/tag/west-loop/" },
+      { id: 54, name: "Pilsen / 18th Street Summer Nights", neighborhood: "Pilsen", category: "Festivals & Markets", lat: 41.8578, lng: -87.6584, when: "Select summer evenings & weekends", address: "W. 18th St. corridor, Pilsen", description: "Take in outdoor art, music, and neighborhood energy along 18th Street in Pilsen.", image: "", caption: "", website: "https://blockclubchicago.org/tag/pilsen/", storyTitle: "Summer Evenings Along Pilsen's Bustling 18th Street", storyUrl: "https://blockclubchicago.org/tag/pilsen/" },
+      { id: 55, name: "Bronzeville 35th Street & Lakefront Trail", neighborhood: "Grand Boulevard", category: "Fitness & Recreation", lat: 41.8312, lng: -87.6064, when: "Daily outdoor walk or bike ride", address: "E. 35th St. & Lakefront Trail", description: "Connect from Bronzeville to the lakefront path for open water views and South Side park space.", image: "", caption: "", website: "https://blockclubchicago.org/tag/bronzeville/", storyTitle: "Connecting Bronzeville Neighborhoods To The Lakefront", storyUrl: "https://blockclubchicago.org/tag/bronzeville/" },
+      { id: 56, name: "Washington Park", neighborhood: "Washington Park", category: "Parks & Gardens", lat: 41.7924, lng: -87.6142, when: "Daily, 6 a.m.–11 p.m.", address: "5531 S. Martin Luther King Dr.", description: "Explore wide-open meadows, cricket and sports fields, and historic park paths in Washington Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/washington-park", storyTitle: "Summer Days And Community Traditions In Washington Park", storyUrl: "https://blockclubchicago.org/tag/washington-park/" },
+      { id: 57, name: "DuSable Black History Museum Grounds & Park", neighborhood: "Washington Park", category: "Museums & Tours", lat: 41.7949, lng: -87.6085, when: "Check museum & park hours", address: "740 E. 56th Pl.", description: "Visit the historic museum grounds on the edge of Washington Park and explore nearby South Side landmarks.", image: "", caption: "", website: "https://www.dusablemuseum.org/", storyTitle: "Celebrating Black History And Culture In Washington Park", storyUrl: "https://blockclubchicago.org/tag/washington-park/" },
+      { id: 58, name: "63rd Street & Stony Island Lakefront Walk", neighborhood: "Woodlawn", category: "Beaches & Waterfront", lat: 41.7809, lng: -87.5758, when: "Daily daylight & evening hours", address: "6300 S. Stony Island Ave.", description: "Walk between Jackson Park, the lakefront trail, and nearby shoreline spots in Woodlawn.", image: "", caption: "", website: "https://blockclubchicago.org/tag/woodlawn/", storyTitle: "Woodlawn And Jackson Park Changes Along The South Lakefront", storyUrl: "https://blockclubchicago.org/tag/woodlawn/" },
+      { id: 59, name: "Midway Plaisance Park", neighborhood: "Hyde Park", category: "Parks & Gardens", lat: 41.7875, lng: -87.5968, when: "Daily, 6 a.m.–11 p.m.", address: "E. 59th St. to E. 60th St. (Cottage Grove to Stony Island)", description: "Walk or bike the wide grassy parkway stretching between Washington Park and Jackson Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/midway-plaisance-park", storyTitle: "Strolling The Midway Plaisance Between Washington And Jackson Parks", storyUrl: "https://blockclubchicago.org/tag/hyde-park/" },
+      { id: 60, name: "57th Street Beach", neighborhood: "Hyde Park", category: "Beaches & Waterfront", lat: 41.7913, lng: -87.5786, when: "Beach season daily; lifeguards 11 a.m.–7 p.m.", address: "5700 S. Lake Shore Dr.", description: "Enjoy a classic Hyde Park beach day just south of Promontory Point.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/57th-street-beach", storyTitle: "Hyde Park Beachgoers Head To 57th Street Beach All Summer", storyUrl: "https://blockclubchicago.org/tag/hyde-park/" },
+      { id: 61, name: "Calumet Park & Beach", neighborhood: "East Side", category: "Beaches & Waterfront", lat: 41.7168, lng: -87.5284, when: "Beach season daily; check park hours", address: "9801 S. Avenue G", description: "Take in expansive Lake Michigan views, shoreline paths, and summer park space on the Far Southeast Side.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/calumet-park", storyTitle: "Far Southeast Side Lakefront Views At Calumet Park", storyUrl: "https://blockclubchicago.org/tag/east-side/" },
+      { id: 62, name: "Pullman National Historical Park Grounds", neighborhood: "Pullman", category: "Museums & Tours", lat: 41.6915, lng: -87.6062, when: "Check park & visitor hours", address: "11111 S. Forrestville Ave.", description: "Explore the historic 19th-century planned industrial town and landmark architecture in Pullman.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2020/05/Pullman-040920-ColinBoyle-6177.jpg", caption: "File Photo: The Pullman Clock Tower of the Pullman Historic District in Chicago, Illinois seen on April 9, 2020. | Colin Boyle/Block Club Chicago", website: "https://www.nps.gov/pull/index.htm", storyTitle: "Exploring Pullman's Landmark Architecture And History", storyUrl: "https://blockclubchicago.org/tag/pullman/" },
+      { id: 63, name: "Ridge Park & Beverly Arts Walk", neighborhood: "Beverly", category: "Parks & Gardens", lat: 41.7124, lng: -87.6749, when: "Daily park hours; check event schedule", address: "9625 S. Longwood Dr.", description: "Stroll tree-lined streets, Ridge Park grounds, and Beverly's leafy neighborhood blocks.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/ridge-park", storyTitle: "Neighborhood Walks And Community Life In Beverly", storyUrl: "https://blockclubchicago.org/tag/beverly/" },
+      { id: 64, name: "Morgan Park & Fernwood Trails", neighborhood: "Morgan Park", category: "Fitness & Recreation", lat: 41.6908, lng: -87.6695, when: "Daily outdoor walk or bike ride", address: "111th St. & Longwood Dr. area", description: "Take in historic homes, rolling terrain, and peaceful neighborhood streets in Morgan Park.", image: "", caption: "", website: "https://blockclubchicago.org/tag/morgan-park/", storyTitle: "Exploring Morgan Park's Rolling Streets And Local Gems", storyUrl: "https://blockclubchicago.org/tag/morgan-park/" },
+      { id: 65, name: "Marquette Park", neighborhood: "Chicago Lawn", category: "Parks & Gardens", lat: 41.7689, lng: -87.6987, when: "Daily, 6 a.m.–11 p.m.", address: "6743 S. Kedzie Ave.", description: "Walk around the lagoons, wooded groves, and open lawns of Marquette Park on the Southwest Side.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/marquette-park", storyTitle: "Summer Days Around Marquette Park's Lagoons And Trails", storyUrl: "https://blockclubchicago.org/tag/chicago-lawn/" },
+      { id: 66, name: "Gage Park", neighborhood: "Gage Park", category: "Fitness & Recreation", lat: 41.7956, lng: -87.6962, when: "Daily, 6 a.m.–11 p.m.", address: "2411 W. 55th St.", description: "Enjoy outdoor recreation, shaded paths, and community park space in Gage Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/gage-park", storyTitle: "Community Gatherings & Summer Fun At Gage Park", storyUrl: "https://blockclubchicago.org/tag/gage-park/" },
+      { id: 67, name: "Brighton Park & Canal Corridor Walk", neighborhood: "Brighton Park", category: "Fitness & Recreation", lat: 41.8185, lng: -87.6994, when: "Daily outdoor walk", address: "W. Archer Ave. & S. Western Ave. area", description: "Explore neighborhood parks, murals, and vibrant corridors in Brighton Park.", image: "", caption: "", website: "https://blockclubchicago.org/tag/brighton-park/", storyTitle: "Neighborhood Life & Local Spots In Brighton Park", storyUrl: "https://blockclubchicago.org/tag/brighton-park/" },
+      { id: 68, name: "Back of the Yards / Cornell Square Park", neighborhood: "New City", category: "Parks & Gardens", lat: 41.8143, lng: -87.6562, when: "Daily, 6 a.m.–11 p.m.", address: "1809 W. 50th St.", description: "Spend time in Cornell Square Park with its historic fieldhouse, lawns, and neighborhood energy.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/cornell-square-park", storyTitle: "Summer Gatherings At Cornell Square Park In New City", storyUrl: "https://blockclubchicago.org/tag/back-of-the-yards/" },
+      { id: 69, name: "Bridgeport Art & Palmisano Park", neighborhood: "Bridgeport", category: "Parks & Gardens", lat: 41.8308, lng: -87.6487, when: "Daily park hours", address: "2700 S. Halsted St.", description: "Climb the grassy hill at Palmisano Park (formerly Stearns Quarry) for skyline views and wetland ponds.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/palmisano-park", storyTitle: "Skyline Views From Bridgeport's Palmisano Park", storyUrl: "https://blockclubchicago.org/tag/bridgeport/" },
+      { id: 70, name: "McGuane Park in Bridgeport", neighborhood: "Bridgeport", category: "Fitness & Recreation", lat: 41.8384, lng: -87.6448, when: "Daily, 6 a.m.–11 p.m.", address: "2901 S. Poplar Ave.", description: "Enjoy athletic fields, walking paths, and neighborhood park space in Bridgeport.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/mcguane-thomas-park", storyTitle: "Neighborhood Sports & Summer Days At McGuane Park", storyUrl: "https://blockclubchicago.org/tag/bridgeport/" },
+      { id: 71, name: "Avondale / Kosciuszko Park", neighborhood: "Avondale", category: "Parks & Gardens", lat: 41.9301, lng: -87.7219, when: "Daily, 6 a.m.–11 p.m.", address: "2732 N. Avers Ave.", description: "Relax on open lawns, play sports, and enjoy shaded trees in Avondale.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/kosciuszko-park", storyTitle: "Community Life & Summer Days In Avondale", storyUrl: "https://blockclubchicago.org/tag/avondale/" },
+      { id: 72, name: "Hermosa / Kelvyn Park", neighborhood: "Hermosa", category: "Parks & Gardens", lat: 41.9225, lng: -87.7375, when: "Daily, 6 a.m.–11 p.m.", address: "4543 W. Wrightwood Ave.", description: "Enjoy green space, sports fields, and neighborhood gathering spots near Hermosa.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/kelvyn-park", storyTitle: "Neighborhood Parks And Summer Days Around Hermosa", storyUrl: "https://blockclubchicago.org/tag/hermosa/" },
+      { id: 73, name: "Irving Park / Independence Park", neighborhood: "Irving Park", category: "Parks & Gardens", lat: 41.9544, lng: -87.7224, when: "Daily, 6 a.m.–11 p.m.", address: "3945 N. Springfield Ave.", description: "Stroll shaded paths, enjoy community programming, and relax in Irving Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/independence-park", storyTitle: "Summer Programming & Community Life At Independence Park", storyUrl: "https://blockclubchicago.org/tag/irving-park/" },
+      { id: 74, name: "Albany Park / Ronan Park & River Trail", neighborhood: "Albany Park", category: "Fitness & Recreation", lat: 41.9668, lng: -87.7039, when: "Daily, 6 a.m.–11 p.m.", address: "3000 W. Argyle St.", description: "Walk along the North Shore Channel and riverfront trail in Albany Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/ronan-Eugene-park", storyTitle: "Riverfront Walks & Diverse Neighborhoods In Albany Park", storyUrl: "https://blockclubchicago.org/tag/albany-park/" },
+      { id: 75, name: "Ravenswood / Winnemac Park", neighborhood: "Lincoln Square", category: "Parks & Gardens", lat: 41.9742, lng: -87.6809, when: "Daily, 6 a.m.–11 p.m.", address: "5101 N. Leavitt St.", description: "Explore restored prairie plantings, walking paths, and open lawns in Winnemac Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/winnemac-park", storyTitle: "Prairie Restorations & Summer Days At Winnemac Park", storyUrl: "https://blockclubchicago.org/tag/lincoln-square/" },
+      { id: 76, name: "Lincoln Square / Giddings Plaza", neighborhood: "Lincoln Square", category: "Festivals & Markets", lat: 41.9686, lng: -87.6886, when: "Select summer days & evenings", address: "4725 N. Lincoln Ave.", description: "Enjoy outdoor seating, street music, and neighborhood energy in Giddings Plaza.", image: "", caption: "", website: "https://blockclubchicago.org/tag/lincoln-square/", storyTitle: "Summer Nights And Street Life In Lincoln Square", storyUrl: "https://blockclubchicago.org/tag/lincoln-square/" },
+      { id: 77, name: "North Center / Welles Park", neighborhood: "North Center", category: "Parks & Gardens", lat: 41.9616, lng: -87.6865, when: "Daily, 6 a.m.–11 p.m.", address: "2333 W. Sunnyside Ave.", description: "Relax under mature trees, enjoy open lawns, and take in summer park vibes in North Center.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/welles-park", storyTitle: "Summer Concerts & Park Days At Welles Park In North Center", storyUrl: "https://blockclubchicago.org/tag/north-center/" },
+      { id: 78, name: "Lakeview / Belmont Harbor & Lakefront", neighborhood: "Lake View", category: "Beaches & Waterfront", lat: 41.9445, lng: -87.6389, when: "Daily shoreline & harbor access", address: "3600 N. Recreation Dr.", description: "Watch sailboats, walk the lakefront trail, and enjoy open water breezes along Belmont Harbor.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/belmont-harbor", storyTitle: "Lakefront Views And Summer Days Around Belmont Harbor", storyUrl: "https://blockclubchicago.org/tag/lakeview/" },
+      { id: 79, name: "Lakeview / Montrose Harbor & Pier", neighborhood: "Uptown", category: "Beaches & Waterfront", lat: 41.9628, lng: -87.6327, when: "Daily daylight & evening hours", address: "601 W. Montrose Harbor Dr.", description: "Walk out toward the harbor and lakefront for panoramic views of the North Side shoreline.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/montrose-harbor", storyTitle: "Sunrise & Sunset Views From Montrose Harbor", storyUrl: "https://blockclubchicago.org/tag/uptown/" },
+      { id: 80, name: "Old Town / Lincoln Park South Lawn", neighborhood: "Near North Side", category: "Parks & Gardens", lat: 41.9082, lng: -87.6345, when: "Daily, 6 a.m.–11 p.m.", address: "W. North Ave. & N. Clark St. area", description: "Enjoy open green space and shaded paths connecting Old Town and southern Lincoln Park.", image: "", caption: "", website: "https://blockclubchicago.org/tag/old-town/", storyTitle: "Strolling Between Old Town And Southern Lincoln Park", storyUrl: "https://blockclubchicago.org/tag/old-town/" },
+      { id: 81, name: "River North / Ward Park", neighborhood: "Near North Side", category: "Parks & Gardens", lat: 41.8981, lng: -87.6386, when: "Daily, 6 a.m.–11 p.m.", address: "630 N. Kingsbury St.", description: "Take a break on open lawns and walking paths in River North.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/ward-A-montgomery-park", storyTitle: "Neighborhood Green Space In River North At Montgomery Ward Park", storyUrl: "https://blockclubchicago.org/tag/river-north/" },
+      { id: 82, name: "Northerly Island Natural Area", neighborhood: "Near South Side", category: "Parks & Gardens", lat: 41.8618, lng: -87.6079, when: "Daily, 6 a.m.–11 p.m.", address: "1521 S. Linn White Dr.", description: "Hike prairie trails, spot native birds, and take in skyline and lake views on Northerly Island.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/northerly-island", storyTitle: "Prairie Trails And Skyline Views On Northerly Island", storyUrl: "https://blockclubchicago.org/tag/near-south-side/" },
+      { id: 83, name: "South Loop / Printers Row & Dearborn Park", neighborhood: "Near South Side", category: "Museums & Tours", lat: 41.8719, lng: -87.6295, when: "Daily self-guided walk", address: "S. Dearborn St. & Polk St. area", description: "Wander historic brick buildings, pocket parks, and quiet streets in the South Loop.", image: "", caption: "", website: "https://blockclubchicago.org/tag/south-loop/", storyTitle: "Exploring Historic Printers Row And The South Loop", storyUrl: "https://blockclubchicago.org/tag/south-loop/" },
+      { id: 84, name: "West Town / Eckhart Park", neighborhood: "West Town", category: "Parks & Gardens", lat: 41.8968, lng: -87.6615, when: "Daily, 6 a.m.–11 p.m.", address: "1330 W. Chicago Ave.", description: "Enjoy classic park space, athletic areas, and shaded trees in West Town.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/eckhart-bernard-park", storyTitle: "Summer Days At West Town's Historic Eckhart Park", storyUrl: "https://blockclubchicago.org/tag/west-town/" },
+      { id: 85, name: "West Town / Smith Park", neighborhood: "West Town", category: "Fitness & Recreation", lat: 41.8926, lng: -87.6849, when: "Daily, 6 a.m.–11 p.m.", address: "2526 W. Grand Ave.", description: "Play sports, walk paths, and enjoy open park space on the edge of West Town.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/smith-joseph-park", storyTitle: "Community Space & Summer Recreation At Smith Park", storyUrl: "https://blockclubchicago.org/tag/west-town/" },
+      { id: 86, name: "East Garfield Park Lagoon & Gardens", neighborhood: "East Garfield Park", category: "Parks & Gardens", lat: 41.8834, lng: -87.7118, when: "Daily, 6 a.m.–11 p.m.", address: "300 N. Central Park Ave. area", description: "Stroll lakeside paths and neighborhood green space around East Garfield Park.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2021/08/080621-Garfield-Park-Roller-Rink-Colin-Boyle-6545.jpg", caption: "Kids skate at the community plaza and outdoor roller rink at Madison Street and Pulaski Road in West Garfield Park on August 6, 2021.", website: "https://www.chicagoparkdistrict.com/parks-facilities/garfield-park", storyTitle: "Neighborhood Gardens & Park Life In East Garfield Park", storyUrl: "https://blockclubchicago.org/tag/east-garfield-park/" },
+      { id: 87, name: "Austin / Columbus Park & Lagoon", neighborhood: "Austin", category: "Parks & Gardens", lat: 41.8729, lng: -87.7689, when: "Daily, 6 a.m.–11 p.m.", address: "500 S. Central Ave.", description: "Explore Jens Jensen-designed prairie landscapes, a scenic lagoon, and historic refectory in Austin.", image: "https://bcc-newspack.s3.amazonaws.com/uploads/2025/08/IMG_1823-1024x682.jpg", caption: "Austin resident James Baker putts at the new 9-hole mini-golf course at Columbus Park, 5701 W. Jackson Blvd. in Austin on Aug. 6.", website: "https://www.chicagoparkdistrict.com/parks-facilities/columbus-park", storyTitle: "Prairie Landscapes & Summer Days At Austin's Columbus Park", storyUrl: "https://blockclubchicago.org/tag/austin/" },
+      { id: 88, name: "Englewood / Ogden Park", neighborhood: "Englewood", category: "Parks & Gardens", lat: 41.7764, lng: -87.6584, when: "Daily, 6 a.m.–11 p.m.", address: "6500 S. Racine Ave.", description: "Walk around the lagoon, shaded paths, and wide lawns of Ogden Park in Englewood.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/ogden-park", storyTitle: "Summer Gatherings & Lagoon Walks At Ogden Park", storyUrl: "https://blockclubchicago.org/tag/englewood/" },
+      { id: 89, name: "Englewood Nature Trail & Green Space", neighborhood: "Englewood", category: "Fitness & Recreation", lat: 41.7812, lng: -87.6435, when: "Daily outdoor walk or bike ride", address: "59th St. & Halsted St. area", description: "Take a walk or bike ride through Englewood's green spaces and neighborhood corridors.", image: "", caption: "", website: "https://blockclubchicago.org/tag/englewood/", storyTitle: "Green Spaces & Neighborhood Roots In Englewood", storyUrl: "https://blockclubchicago.org/tag/englewood/" },
+      { id: 90, name: "Chatham / Tuley Park", neighborhood: "Greater Grand Crossing", category: "Fitness & Recreation", lat: 41.7495, lng: -87.6054, when: "Daily, 6 a.m.–11 p.m.", address: "501 E. 90th Pl.", description: "Enjoy athletic fields, walking paths, and summer park energy in Chatham.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/tuley-park", storyTitle: "Summer Days & Community Pride At Tuley Park In Chatham", storyUrl: "https://blockclubchicago.org/tag/chatham/" },
+      { id: 91, name: "Auburn Gresham / Foster Park", neighborhood: "Auburn Gresham", category: "Parks & Gardens", lat: 41.7458, lng: -87.6612, when: "Daily, 6 a.m.–11 p.m.", address: "1440 W. 84th St.", description: "Relax on open lawns and neighborhood park paths in Auburn Gresham.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/foster-park", storyTitle: "Neighborhood Life & Summer Days In Auburn Gresham", storyUrl: "https://blockclubchicago.org/tag/auburn-gresham/" },
+      { id: 92, name: "West Lawn / Wentworth Park", neighborhood: "West Lawn", category: "Fitness & Recreation", lat: 41.7662, lng: -87.7215, when: "Daily, 6 a.m.–11 p.m.", address: "5625 S. Mobile Ave.", description: "Enjoy open park space, sports areas, and summer afternoons in West Lawn.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/wentworth-park", storyTitle: "Summer Recreation & Neighborhood Spots In West Lawn", storyUrl: "https://blockclubchicago.org/tag/west-lawn/" },
+      { id: 93, name: "Garfield Ridge / Vittum Park", neighborhood: "Garfield Ridge", category: "Parks & Gardens", lat: 41.7975, lng: -87.7562, when: "Daily, 6 a.m.–11 p.m.", address: "5010 W. 50th St.", description: "Spend time in neighborhood park space on the Southwest Side in Garfield Ridge.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/vittum-park", storyTitle: "Neighborhood Gatherings Around Garfield Ridge", storyUrl: "https://blockclubchicago.org/tag/garfield-ridge/" },
+      { id: 94, name: "Clearing / Hale Park", neighborhood: "Clearing", category: "Fitness & Recreation", lat: 41.7785, lng: -87.7689, when: "Daily, 6 a.m.–11 p.m.", address: "6258 W. 62nd St.", description: "Enjoy outdoor park space, fields, and paths in Clearing.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/hale-park", storyTitle: "Summer Days At Hale Park In Clearing", storyUrl: "https://blockclubchicago.org/tag/clearing/" },
+      { id: 95, name: "Hegewisch / Mann Park & Wolf Lake Trail", neighborhood: "Hegewisch", category: "Beaches & Waterfront", lat: 41.6645, lng: -87.5328, when: "Daily daylight & evening hours", address: "13000 S. Carondolet Ave. / Wolf Lake", description: "Walk or bike along Wolf Lake and enjoy shoreline scenery on Chicago's Far Southeast Side.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/mann-james-r-park", storyTitle: "Trails & Waters Around Wolf Lake In Hegewisch", storyUrl: "https://blockclubchicago.org/tag/hegewisch/" },
+      { id: 96, name: "Riverdale / Beaubien Woods Forest Preserve", neighborhood: "Riverdale", category: "Fitness & Recreation", lat: 41.6538, lng: -87.5772, when: "Daily sunrise to sunset", address: "17201 S. Doty Ave. / Little Calumet River", description: "Explore wooded trails, fishing spots, and riverside scenery at Beaubien Woods.", image: "", caption: "", website: "https://fpdcc.com/places/beaubien-woods/", storyTitle: "Outdoor Trails & River Access At Beaubien Woods", storyUrl: "https://blockclubchicago.org/tag/riverdale/" },
+      { id: 97, name: "Mount Greenwood Park", neighborhood: "Mount Greenwood", category: "Fitness & Recreation", lat: 41.6945, lng: -87.7068, when: "Daily, 6 a.m.–11 p.m.", address: "3721 W. 111th St.", description: "Enjoy large lawns, athletic fields, and community park space in Mount Greenwood.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/mount-greenwood-park", storyTitle: "Summer Days & Community Sports At Mount Greenwood Park", storyUrl: "https://blockclubchicago.org/tag/mount-greenwood/" },
+      { id: 98, name: "Edison Park / Brooks Park", neighborhood: "Edison Park", category: "Parks & Gardens", lat: 42.0068, lng: -87.8134, when: "Daily, 6 a.m.–11 p.m.", address: "7100 N. Harlem Ave.", description: "Stroll shady paths and enjoy neighborhood green space in Edison Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/brooks-park", storyTitle: "Neighborhood Walks & Local Gems In Edison Park", storyUrl: "https://blockclubchicago.org/tag/edison-park/" },
+      { id: 99, name: "Norwood Park / Shabbona Park", neighborhood: "Norwood Park", category: "Fitness & Recreation", lat: 41.9762, lng: -87.7958, when: "Daily, 6 a.m.–11 p.m.", address: "6935 W. Addison St.", description: "Enjoy open park space, walking paths, and summer recreation in Norwood Park.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/shabbona-park", storyTitle: "Summer Park Days Around Norwood Park", storyUrl: "https://blockclubchicago.org/tag/norwood-park/" },
+      { id: 100, name: "Dunning / Hiawatha Park", neighborhood: "Dunning", category: "Parks & Gardens", lat: 41.9585, lng: -87.7986, when: "Daily, 6 a.m.–11 p.m.", address: "8029 W. Forest Preserve Ave.", description: "Relax on green lawns and enjoy summer afternoons in Dunning.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/hiawatha-park", storyTitle: "Neighborhood Parks & Summer Days In Dunning", storyUrl: "https://blockclubchicago.org/tag/dunning/" },
+      { id: 101, name: "Montclare / Rutherford Sayre Park", neighborhood: "Montclare", category: "Fitness & Recreation", lat: 41.9238, lng: -87.8012, when: "Daily, 6 a.m.–11 p.m.", address: "6877 W. Belden Ave.", description: "Enjoy shaded lawns, paths, and neighborhood park space in Montclare.", image: "", caption: "", website: "https://www.chicagoparkdistrict.com/parks-facilities/rutherford-sayre-park", storyTitle: "Summer Gatherings & Park Life In Montclare", storyUrl: "https://blockclubchicago.org/tag/montclare/" }
+    ];
+
+    let map = null;
+    let markersLayer = null;
+    let routePolyline = null;
+    const markersByItemId = new Map();
+
+    function initMap() {
+      const mapEl = document.getElementById("chicagoMap");
+      if (!mapEl || typeof L === "undefined") return;
+
+      map = L.map("chicagoMap", { center: [41.865, -87.655], zoom: 11, zoomControl: true });
+      L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+        attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+        subdomains: "abcd",
+        maxZoom: 19
+      }).addTo(map);
+
+      markersLayer = L.layerGroup().addTo(map);
+      routePolyline = L.polyline([], { color: "#FF3B00", weight: 4, opacity: 0.9, dashArray: "8, 8" }).addTo(map);
+    }
+
+    function createChicagoStarIcon({ color, isSaved, isActive, badgeText, badgeIsRoute }) {
+      const savedClass = isSaved ? "is-saved" : "";
+      const activeClass = isActive ? "is-active" : "";
+      const routeBadgeClass = badgeIsRoute ? "is-route" : "";
+      const badgeHtml = badgeText ? `<span class="bcc-pin-badge ${routeBadgeClass}">${escapeHtml(String(badgeText))}</span>` : "";
+
+      const starSvg = `
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <polygon
+            points="50,4 62,33 93,27 72,50 93,73 62,67 50,96 38,67 7,73 28,50 7,27 38,33"
+            fill="${escapeAttr(color)}"
+          />
+        </svg>
+      `;
+
+      return L.divIcon({
+        className: "bcc-custom-pin-wrap",
+        html: `<div class="bcc-star-pin ${savedClass} ${activeClass}">${starSvg}${badgeHtml}</div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 17],
+        popupAnchor: [0, -18]
+      });
+    }
+
+    function renderMapMarkers(items) {
+      if (!map || !markersLayer) return;
+
+      markersLayer.clearLayers();
+      markersByItemId.clear();
+
+      const coordGroups = new Map();
+      items.forEach((item) => {
+        const key = `${item.lat.toFixed(4)},${item.lng.toFixed(4)}`;
+        if (!coordGroups.has(key)) coordGroups.set(key, []);
+        coordGroups.get(key).push(item);
+      });
+
+      coordGroups.forEach((groupItems) => {
+        const primary = groupItems[0];
+        const meta = CATEGORY_META[primary.category] || { color: "#FF3B00" };
+        const routeStopIndex = state.savedIds.indexOf(primary.id);
+        const isSaved = routeStopIndex !== -1;
+        const isActive = groupItems.some((g) => g.id === state.activeId);
+
+        let badgeText = "";
+        let badgeIsRoute = false;
+        if (routeStopIndex !== -1) {
+          badgeText = routeStopIndex + 1;
+          badgeIsRoute = true;
+        } else if (groupItems.length > 1) {
+          badgeText = groupItems.length;
+        }
+
+        const icon = createChicagoStarIcon({ color: meta.color, isSaved, isActive, badgeText, badgeIsRoute });
+        const marker = L.marker([primary.lat, primary.lng], { icon }).addTo(markersLayer);
+        marker.bindPopup(buildPopupHTML(groupItems), { className: "bcc-popup", maxWidth: 300 });
+
+        marker.on("click", () => {
+          state.activeId = primary.id;
+          highlightSidebarItem(primary.id);
+        });
+
+        groupItems.forEach((gItem) => markersByItemId.set(gItem.id, marker));
+      });
+    }
+
+    function renderRoutePolyline() {
+      if (!routePolyline) return;
+      const stops = getOrderedSavedItems();
+      routePolyline.setLatLngs(stops.map((s) => [s.lat, s.lng]));
+    }
+
+    function buildPopupHTML(groupItems) {
+      const lead = groupItems[0];
+      const meta = CATEGORY_META[lead.category] || { color: "#FF3B00" };
+      const isSaved = state.savedIds.includes(lead.id);
+
+      const extraListHtml =
+        groupItems.length > 1
+          ? `
+            <div class="mt-2 pt-2 border-t border-black/15 space-y-1">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider text-bcc-muted">
+                Also Here (${groupItems.length - 1} more):
+              </p>
+              ${groupItems
+                .slice(1)
+                .map(
+                  (other) => `
+                    <button type="button" onclick="openDetailModal(${other.id})" class="block w-full text-left text-xs font-bold text-bcc-black hover:text-bcc-red truncate cursor-pointer">
+                      • ${escapeHtml(other.name)}
+                    </button>
+                  `
+                )
+                .join("")}
+            </div>
+          `
+          : "";
+
+      return `
+        <div>
+          <div style="background-color: ${meta.color};" class="px-3.5 py-2 text-white flex items-center justify-between pr-7">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider font-grotesque">
+              ${escapeHtml(lead.category)} · ${escapeHtml(lead.neighborhood)}
+            </span>
+          </div>
+          <div class="p-3.5 bg-white text-black space-y-2">
+            <h3 class="font-grotesque text-base font-extrabold leading-snug text-black">
+              ${escapeHtml(lead.name)}
+            </h3>
+            <p class="text-[11px] text-neutral-600 leading-snug">
+              <strong>When:</strong> ${escapeHtml(lead.when)}
+            </p>
+            <p class="text-[11px] text-neutral-600 leading-snug">
+              <strong>Where:</strong> ${escapeHtml(lead.address)}
+            </p>
+            <a href="${escapeAttr(lead.storyUrl)}" target="_blank" rel="noopener noreferrer" class="block text-[11px] font-bold text-[#FF3B00] hover:underline pt-0.5">
+              Read: ${escapeHtml(lead.storyTitle)} →
+            </a>
+            <div class="pt-2 flex items-center gap-1.5 border-t border-black/10">
+              <button type="button" onclick="toggleSave(${lead.id})" class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider border border-black cursor-pointer ${isSaved ? "bg-[#FF3B00] text-white" : "bg-[#F2EDE8] text-black hover:bg-black hover:text-white"}">
+                ${isSaved ? "✓ Stop" : "+ Add Stop"}
+              </button>
+              <button type="button" onclick="openDetailModal(${lead.id})" class="px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider bg-black text-white hover:bg-[#FF3B00] cursor-pointer">
+                Details
+              </button>
+            </div>
+            ${extraListHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    let allNeighborhoodsList = [];
+
+    function haversineMiles(lat1, lng1, lat2, lng2) {
+      const toRad = (deg) => (deg * Math.PI) / 180;
+      const earthRadiusMiles = 3958.8;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return earthRadiusMiles * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function selectCategory(category) {
+      state.category = category;
+      populateCategoryPills();
+      renderAll();
+    }
+
+    function activateNearMe() {
+      const nearBtn = document.getElementById("nearMeBtn");
+      if (state.nearMeActive) {
+        state.nearMeActive = false;
+        if (nearBtn) {
+          nearBtn.classList.remove("bg-bcc-black", "text-white");
+          nearBtn.classList.add("bg-bcc-white", "text-bcc-black");
+          nearBtn.textContent = "★ Near Me";
+        }
+        renderAll();
+        showToast("Cleared Near Me proximity sort");
+        return;
+      }
+
+      const applyOrigin = (coords, label) => {
+        state.userCoords = coords;
+        state.nearMeActive = true;
+        if (nearBtn) {
+          nearBtn.classList.remove("bg-bcc-white", "text-bcc-black");
+          nearBtn.classList.add("bg-bcc-black", "text-white");
+          nearBtn.textContent = "★ Near Me (Active)";
+        }
+        if (map) map.flyTo([coords.lat, coords.lng], 13, { duration: 0.6 });
+        renderAll();
+        showToast(`Sorting free events closest to ${label}`);
+      };
+
+      const fallbackCoords = { lat: 41.9233, lng: -87.7058 };
+
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => applyOrigin({ lat: pos.coords.latitude, lng: pos.coords.longitude }, "your location"),
+          () => applyOrigin(fallbackCoords, "Logan Square"),
+          { timeout: 5000 }
+        );
+      } else {
+        applyOrigin(fallbackCoords, "Logan Square");
+      }
+    }
+
+    function getFilteredActivities() {
+      const q = (state.search || "").trim().toLowerCase();
+
+      let list = SUMMER_ACTIVITIES.map((item) => {
+        if (state.nearMeActive && state.userCoords) {
+          return { ...item, distanceMiles: haversineMiles(state.userCoords.lat, state.userCoords.lng, item.lat, item.lng) };
+        }
+        return { ...item };
+      });
+
+      if (state.neighborhood !== "ALL") {
+        list = list.filter((item) => item.neighborhood === state.neighborhood);
+      }
+      if (state.category !== "ALL") {
+        list = list.filter((item) => item.category === state.category);
+      }
+      if (state.timing !== "ALL") {
+        list = list.filter((item) => {
+          const whenLower = (item.when || "").toLowerCase();
+          if (state.timing === "DAILY") return whenLower.includes("daily") || whenLower.includes("year-round");
+          if (state.timing === "JUNE") return whenLower.includes("june") || whenLower.includes("daily");
+          if (state.timing === "JULY") return whenLower.includes("july") || whenLower.includes("june–august") || whenLower.includes("daily");
+          if (state.timing === "AUG_SEPT") return whenLower.includes("august") || whenLower.includes("october") || whenLower.includes("daily");
+          return true;
+        });
+      }
+      if (q) {
+        list = list.filter((item) =>
+          [item.name, item.neighborhood, item.category, item.address, item.description, item.when, item.storyTitle]
+            .join(" ")
+            .toLowerCase()
+            .includes(q)
+        );
+      }
+      if (state.nearMeActive && state.userCoords) {
+        list.sort((a, b) => (a.distanceMiles ?? 999) - (b.distanceMiles ?? 999));
+      }
+
+      return list;
+    }
+
+    function populateNeighborhoodDropdown() {
+      allNeighborhoodsList = Array.from(new Set(SUMMER_ACTIVITIES.map((item) => item.neighborhood))).sort((a, b) => a.localeCompare(b));
+      renderNeighborhoodDropdownOptions("");
+    }
+
+    function renderNeighborhoodDropdownOptions(filterText) {
+      const menu = document.getElementById("neighborhoodDropdownMenu");
+      if (!menu) return;
+
+      const query = (filterText || "").trim().toLowerCase();
+      const matches = allNeighborhoodsList.filter((hood) => hood.toLowerCase().includes(query));
+
+      const allOptionHtml = `
+        <button type="button" role="option" aria-selected="${state.neighborhood === "ALL"}" onclick="selectNeighborhoodFromDropdown('ALL')" class="w-full text-left px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider flex items-center justify-between cursor-pointer ${state.neighborhood === "ALL" ? "bg-bcc-black text-white" : "bg-bcc-cream/60 text-bcc-black hover:bg-bcc-cream"}">
+          <span>All Neighborhoods</span>
+          <span>${SUMMER_ACTIVITIES.length}</span>
+        </button>
+      `;
+
+      const hoodRowsHtml =
+        matches.length > 0
+          ? matches
+              .map((hood) => {
+                const count = SUMMER_ACTIVITIES.filter((x) => x.neighborhood === hood).length;
+                const isSelected = state.neighborhood === hood;
+                return `
+                  <button type="button" role="option" aria-selected="${isSelected}" onclick="selectNeighborhoodFromDropdown('${escapeAttr(hood)}')" class="w-full text-left px-3.5 py-2 text-xs font-bold flex items-center justify-between cursor-pointer ${isSelected ? "bg-bcc-red text-white" : "bg-bcc-white text-bcc-black hover:bg-bcc-cream"}">
+                    <span>${escapeHtml(hood)}</span>
+                    <span class="text-[11px] opacity-75">${count}</span>
+                  </button>
+                `;
+              })
+              .join("")
+          : `<div class="px-3.5 py-3 text-xs text-bcc-muted">No matching neighborhoods found</div>`;
+
+      menu.innerHTML = allOptionHtml + hoodRowsHtml;
+    }
+
+    function openNeighborhoodDropdown() {
+      const menu = document.getElementById("neighborhoodDropdownMenu");
+      const input = document.getElementById("neighborhoodSearchInput");
+      if (!menu || !input) return;
+      renderNeighborhoodDropdownOptions(state.neighborhood !== "ALL" && input.value === state.neighborhood ? "" : input.value);
+      menu.classList.remove("hidden");
+      input.setAttribute("aria-expanded", "true");
+    }
+
+    function closeNeighborhoodDropdown() {
+      const menu = document.getElementById("neighborhoodDropdownMenu");
+      const input = document.getElementById("neighborhoodSearchInput");
+      if (!menu || !input) return;
+      menu.classList.add("hidden");
+      input.setAttribute("aria-expanded", "false");
+    }
+
+    function selectNeighborhoodFromDropdown(hood) {
+      const input = document.getElementById("neighborhoodSearchInput");
+      const clearBtn = document.getElementById("clearNeighborhoodBtn");
+      state.neighborhood = hood;
+
+      if (hood === "ALL") {
+        input.value = "";
+        clearBtn.classList.add("hidden");
+      } else {
+        input.value = hood;
+        clearBtn.classList.remove("hidden");
+      }
+
+      closeNeighborhoodDropdown();
+      renderAll();
+
+      if (state.neighborhood !== "ALL" && map) {
+        const matches = SUMMER_ACTIVITIES.filter((x) => x.neighborhood === state.neighborhood);
+        if (matches.length > 0) {
+          map.fitBounds(L.latLngBounds(matches.map((x) => [x.lat, x.lng])), { padding: [55, 55], maxZoom: 14 });
+        }
+      }
+    }
+
+    function populateCategoryPills() {
+      const pillsContainer = document.getElementById("categoryPills");
+      const categories = ["ALL", ...Object.keys(CATEGORY_META)];
+
+      pillsContainer.innerHTML = categories
+        .map((cat) => {
+          const isSelected = state.category === cat;
+          const meta = CATEGORY_META[cat];
+          const dotHtml = meta ? `<span style="background-color: ${meta.color};" class="w-3 h-3 inline-block border border-black mr-1.5"></span>` : "";
+          const pillStyle = isSelected && meta ? `style="background-color: ${meta.color}; color: #FFFFFF; border-color: #000000;"` : "";
+          const activeClasses = isSelected ? "bg-bcc-black text-white border-bcc-black font-extrabold" : "bg-bcc-white text-bcc-black border-bcc-black/35 hover:border-bcc-black hover:bg-bcc-cream font-bold";
+
+          return `
+            <button type="button" ${pillStyle} onclick="selectCategory('${escapeAttr(cat)}')" class="inline-flex items-center px-3 py-1.5 text-xs border transition-colors cursor-pointer font-grotesque ${activeClasses}">
+              ${dotHtml}
+              <span>${cat === "ALL" ? "All Categories (101)" : escapeHtml(cat)}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function generateSurpriseItinerary() {
+      const selectedHood = state.neighborhood;
+      let pool = SUMMER_ACTIVITIES;
+      let chosenHoodLabel = selectedHood;
+
+      if (selectedHood === "ALL") {
+        const counts = {};
+        SUMMER_ACTIVITIES.forEach((item) => { counts[item.neighborhood] = (counts[item.neighborhood] || 0) + 1; });
+        const richHoods = Object.keys(counts).filter((h) => counts[h] >= 2);
+        chosenHoodLabel = richHoods[Math.floor(Math.random() * richHoods.length)] || "Hyde Park";
+        pool = SUMMER_ACTIVITIES.filter((item) => item.neighborhood === chosenHoodLabel);
+      } else {
+        const exact = SUMMER_ACTIVITIES.filter((item) => item.neighborhood === selectedHood);
+        if (exact.length >= 2) pool = exact;
+        else if (exact.length === 1) {
+          const anchor = exact[0];
+          const nearby = [...SUMMER_ACTIVITIES]
+            .filter((x) => x.id !== anchor.id)
+            .sort((a, b) => haversineMiles(anchor.lat, anchor.lng, a.lat, a.lng) - haversineMiles(anchor.lat, anchor.lng, b.lat, b.lng))
+            .slice(0, 2);
+          pool = [anchor, ...nearby];
+        }
+      }
+
+      const picks = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(3, pool.length));
+      state.savedIds = picks.map((p) => p.id);
+      persistSaved();
+      renderAll();
+      openBucketListDrawer();
+
+      if (map && picks.length > 0) {
+        map.fitBounds(L.latLngBounds(picks.map((p) => [p.lat, p.lng])), { padding: [60, 60], maxZoom: 14 });
+      }
+
+      showToast(`Surprise ${chosenHoodLabel} route created with ${picks.length} stops!`);
+    }
+
+    function getOrderedSavedItems() {
+      return state.savedIds.map((id) => SUMMER_ACTIVITIES.find((item) => item.id === id)).filter(Boolean);
+    }
+
+    function moveSavedStop(id, direction) {
+      const idx = state.savedIds.indexOf(id);
+      if (idx === -1) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= state.savedIds.length) return;
+      const updated = [...state.savedIds];
+      const [moved] = updated.splice(idx, 1);
+      updated.splice(targetIdx, 0, moved);
+      state.savedIds = updated;
+      persistSaved();
+      renderAll();
+      renderBucketListDrawer();
+    }
+
+    function formatMinutesToClock(totalMins) {
+      const wrapped = ((totalMins % 1440) + 1440) % 1440;
+      const hrs24 = Math.floor(wrapped / 60);
+      const mins = wrapped % 60;
+      const period = hrs24 >= 12 ? "PM" : "AM";
+      const hrs12 = hrs24 % 12 === 0 ? 12 : hrs24 % 12;
+      return `${hrs12}:${String(mins).padStart(2, "0")} ${period}`;
+    }
+
+    function estimateTravelMinutes(prevItem, nextItem) {
+      const miles = haversineMiles(prevItem.lat, prevItem.lng, nextItem.lat, nextItem.lng);
+      if (miles < 0.15) return 5;
+      if (miles < 1.2) return Math.max(8, Math.round(miles * 18));
+      return Math.min(45, Math.max(15, Math.round(miles * 6 + 10)));
+    }
+
+    function renderBucketListDrawer() {
+      const body = document.getElementById("bucketListBody");
+      const summaryEl = document.getElementById("routeSummaryText");
+      const stops = getOrderedSavedItems();
+
+      if (stops.length === 0) {
+        summaryEl.textContent = "Add stops to build a timed day schedule and draw a dashed route line across the map.";
+        body.innerHTML = `
+          <div class="bg-bcc-white border-2 border-bcc-black p-6 text-center space-y-3">
+            <p class="font-grotesque text-xl font-bold text-bcc-black">Your summer route is empty</p>
+            <p class="text-xs text-bcc-muted leading-relaxed">
+              Click <strong>+ Add Stop</strong> on any listing or generate a <strong>Surprise Route</strong> to map out a free Chicago day with start &amp; end times.
+            </p>
+            <button type="button" onclick="generateSurpriseItinerary()" class="px-4 py-2 bg-bcc-red text-white text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-red-hover cursor-pointer">
+              ✦ Build A Surprise Route
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      let cursorMins = state.startMinutes;
+      let totalMiles = 0;
+
+      const stopCardsHtml = stops
+        .map((item, index) => {
+          const meta = CATEGORY_META[item.category] || { color: "#FF3B00", durationMins: 90 };
+          let travelNoteHtml = "";
+
+          if (index > 0) {
+            const prev = stops[index - 1];
+            const legMiles = haversineMiles(prev.lat, prev.lng, item.lat, item.lng);
+            totalMiles += legMiles;
+            const travelMins = estimateTravelMinutes(prev, item);
+            cursorMins += travelMins;
+            const modeLabel = legMiles <= 1.1 ? "Walk / Bike" : "CTA / Transit";
+            travelNoteHtml = `
+              <div class="my-2 pl-4 border-l-2 border-dashed border-bcc-red text-[11px] font-bold text-bcc-muted flex items-center justify-between">
+                <span>↳ ${modeLabel} (~${travelMins} min)</span>
+                <span>${legMiles.toFixed(1)} mi</span>
+              </div>
+            `;
+          }
+
+          const startSlot = formatMinutesToClock(cursorMins);
+          const endSlot = formatMinutesToClock(cursorMins + meta.durationMins);
+          cursorMins += meta.durationMins;
+
+          return `
+            ${travelNoteHtml}
+            <div class="bg-bcc-white border-2 border-bcc-black p-3.5 shadow-editorial-sm">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2">
+                  <span style="background-color: ${meta.color};" class="w-6 h-6 text-white text-xs font-extrabold flex items-center justify-center border border-bcc-black font-grotesque">
+                    ${index + 1}
+                  </span>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-bcc-black font-grotesque">
+                    ${startSlot} – ${endSlot}
+                  </span>
+                </div>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-bcc-muted">
+                  ~${meta.durationMins}m stop
+                </span>
+              </div>
+
+              <button type="button" onclick="focusItem(${item.id}, true)" class="bcc-event-name font-grotesque text-lg font-bold text-bcc-black hover:text-bcc-red text-left leading-snug block cursor-pointer">
+                ${escapeHtml(item.name)}
+              </button>
+
+              <p class="text-[11px] text-bcc-muted mt-0.5">
+                <strong>${escapeHtml(item.neighborhood)}</strong> · ${escapeHtml(item.address)}
+              </p>
+
+              <div class="mt-2.5 pt-2 border-t border-bcc-black/10 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="moveSavedStop(${item.id}, -1)" ${index === 0 ? "disabled" : ""} class="px-2 py-1 text-[10px] font-extrabold uppercase border border-bcc-black bg-bcc-cream disabled:opacity-35 hover:bg-bcc-black hover:text-white cursor-pointer">↑ Up</button>
+                  <button type="button" onclick="moveSavedStop(${item.id}, 1)" ${index === stops.length - 1 ? "disabled" : ""} class="px-2 py-1 text-[10px] font-extrabold uppercase border border-bcc-black bg-bcc-cream disabled:opacity-35 hover:bg-bcc-black hover:text-white cursor-pointer">↓ Down</button>
+                  <button type="button" onclick="addToCalendarPlaceholder(${item.id})" class="px-2 py-1 text-[10px] font-extrabold uppercase border border-bcc-black bg-bcc-white hover:bg-bcc-cream cursor-pointer">+ Cal</button>
+                </div>
+
+                <button type="button" onclick="toggleSave(${item.id})" class="text-[11px] font-bold text-bcc-red hover:underline cursor-pointer">Remove</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      summaryEl.textContent = `${stops.length} stops · Estimated finish ${formatMinutesToClock(cursorMins)} · ${totalMiles.toFixed(1)} mi total route`;
+
+      const readingListHtml = `
+        <div class="mt-5 bg-bcc-white border-2 border-bcc-black p-4">
+          <span class="text-[10px] font-extrabold uppercase tracking-[0.15em] text-bcc-red block mb-1 font-grotesque">
+            Block Club Reading List For Your Route
+          </span>
+          <ul class="space-y-2 text-xs">
+            ${stops.map((s) => `<li><a href="${escapeAttr(s.storyUrl)}" target="_blank" rel="noopener noreferrer" class="font-bold text-bcc-black hover:text-bcc-red underline">${escapeHtml(s.storyTitle)}</a><span class="text-bcc-muted block text-[11px]">${escapeHtml(s.neighborhood)}</span></li>`).join("")}
+          </ul>
+        </div>
+      `;
+
+      const membershipNudgeHtml =
+        stops.length >= 2
+          ? `
+            <div class="mt-4 bg-bcc-cream border-2 border-bcc-black p-4 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-bcc-black font-grotesque">Love local guides?</p>
+                <p class="text-xs text-bcc-muted">Become a Block Club member to power neighborhood reporting.</p>
+              </div>
+              <button type="button" onclick="closeBucketListDrawer(); openConversionModal('membership');" class="px-3 py-2 bg-bcc-red text-white text-[11px] font-extrabold uppercase tracking-wider hover:bg-bcc-red-hover shrink-0 cursor-pointer">Join</button>
+            </div>
+          `
+          : "";
+
+      body.innerHTML = stopCardsHtml + membershipNudgeHtml + readingListHtml;
+    }
+
+    function copyItinerarySchedule() {
+      const stops = getOrderedSavedItems();
+      if (stops.length === 0) {
+        showToast("Add stops to your itinerary first");
+        return;
+      }
+
+      let cursorMins = state.startMinutes;
+      const lines = ["Block Club Chicago — My Free Summer Itinerary", ""];
+      stops.forEach((item, idx) => {
+        const meta = CATEGORY_META[item.category] || { durationMins: 90 };
+        if (idx > 0) cursorMins += estimateTravelMinutes(stops[idx - 1], item);
+        const startSlot = formatMinutesToClock(cursorMins);
+        const endSlot = formatMinutesToClock(cursorMins + meta.durationMins);
+        cursorMins += meta.durationMins;
+        lines.push(`${idx + 1}. ${startSlot}–${endSlot}: ${item.name} (${item.neighborhood})`);
+        lines.push(`   Where: ${item.address} | When: ${item.when}`);
+      });
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = lines.join("\n");
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Schedule copied to clipboard!");
+      } catch (e) {
+        showToast("Unable to copy schedule");
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function renderSidebarList(items) {
+      const container = document.getElementById("sidebarListings");
+      if (items.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center space-y-3"><p class="font-grotesque text-lg font-bold text-bcc-black">No matching free events found</p><p class="text-xs text-bcc-muted">Try another neighborhood, clear search text, or reset filters.</p><button type="button" onclick="resetAllFilters()" class="px-3.5 py-2 bg-bcc-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Reset All Filters</button></div>`;
+        return;
+      }
+
+      container.innerHTML = items
+        .map((item) => {
+          const meta = CATEGORY_META[item.category] || { color: "#FF3B00", badgeBg: "" };
+          const isSaved = state.savedIds.includes(item.id);
+          const isActive = state.activeId === item.id;
+          const distBadge = typeof item.distanceMiles === "number" ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 bg-bcc-cream border border-bcc-black/20 text-bcc-black">${item.distanceMiles.toFixed(1)} mi</span>` : "";
+
+          return `
+            <div id="sidebar-item-${item.id}" style="border-left: 4px solid ${meta.color};" class="p-3.5 transition-colors ${isActive ? "bg-bcc-cream" : "hover:bg-bcc-cream/55"}">
+              <div class="flex items-start justify-between gap-2">
+                <button type="button" onclick="focusItem(${item.id}, true)" class="text-left group cursor-pointer flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-bcc-muted font-grotesque">${escapeHtml(item.neighborhood)}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 border font-grotesque ${meta.badgeBg}">${escapeHtml(item.category)}</span>
+                    ${distBadge}
+                  </div>
+                  <h3 class="bcc-event-name font-grotesque text-base font-bold text-bcc-black group-hover:text-bcc-red leading-snug">${escapeHtml(item.name)}</h3>
+                </button>
+
+                <button type="button" onclick="toggleSave(${item.id})" title="${isSaved ? "Remove from itinerary" : "Add to itinerary"}" class="shrink-0 px-2 py-1 text-[10px] font-extrabold uppercase tracking-wider border border-bcc-black cursor-pointer ${isSaved ? "bg-bcc-red text-white" : "bg-bcc-white text-bcc-black hover:bg-bcc-black hover:text-white"}">
+                  ${isSaved ? "✓ Stop" : "+ Stop"}
+                </button>
+              </div>
+
+              <p class="text-xs text-bcc-muted mt-1 line-clamp-2">${escapeHtml(item.when)}</p>
+              <p class="text-[11px] text-bcc-muted/90 truncate">${escapeHtml(item.address)}</p>
+
+              <div class="mt-2 flex items-center justify-between gap-2 text-[11px]">
+                <a href="${escapeAttr(item.storyUrl)}" target="_blank" rel="noopener noreferrer" class="font-bold text-bcc-red hover:underline truncate">Story: ${escapeHtml(item.storyTitle)} →</a>
+                <button type="button" onclick="openDetailModal(${item.id})" class="font-extrabold uppercase tracking-wider text-bcc-black hover:text-bcc-red shrink-0 cursor-pointer">More</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderEditorialGrid(items) {
+      const container = document.getElementById("editorialGridContainer");
+      if (items.length === 0) {
+        container.innerHTML = `<div class="bg-bcc-cream border-2 border-bcc-black p-10 text-center space-y-3"><h3 class="font-grotesque text-2xl font-bold text-bcc-black">No free events match those filters</h3><p class="text-sm text-bcc-muted">Try clearing your search or choosing another Chicago neighborhood.</p><button type="button" onclick="resetAllFilters()" class="px-4 py-2 bg-bcc-black text-white text-xs font-extrabold uppercase tracking-wider cursor-pointer">Show All 101 Events</button></div>`;
+        return;
+      }
+
+      const cardsHtml = items.map((item) => buildGridCardHtml(item));
+      const bannerHtml = buildInFeedNewsletterBannerHtml();
+
+      if (cardsHtml.length > 6) {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">${cardsHtml.slice(0, 6).join("")}</div>
+          ${bannerHtml}
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mt-6">${cardsHtml.slice(6).join("")}</div>
+        `;
+      } else {
+        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">${cardsHtml.join("")}</div>`;
+      }
+    }
+
+    function buildGridCardHtml(item) {
+      const meta = CATEGORY_META[item.category] || { color: "#FF3B00", badgeBg: "" };
+      const isSaved = state.savedIds.includes(item.id);
+
+      const mediaHtml = item.image
+        ? `
+          <div class="relative h-48 bg-bcc-cream border-b-2 border-bcc-black overflow-hidden">
+            <img src="${escapeAttr(item.image)}" alt="${escapeAttr(item.caption || item.name)}" onerror="this.closest('.relative')?.remove();" class="bcc-card-img w-full h-full object-cover" />
+            <span style="background-color: ${meta.color};" class="absolute top-2.5 left-2.5 px-2.5 py-0.5 text-white text-[10px] font-extrabold uppercase tracking-wider border border-bcc-black font-grotesque">${escapeHtml(item.category)}</span>
+          </div>
+        `
+        : "";
+
+      return `
+        <article class="bcc-card bg-bcc-white border-2 border-bcc-black flex flex-col justify-between shadow-editorial-sm">
+          <div>
+            ${mediaHtml}
+            <div class="p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-bcc-red font-grotesque">${escapeHtml(item.neighborhood)}</span>
+              </div>
+              <h3 class="bcc-event-name font-grotesque text-xl font-extrabold text-bcc-black leading-snug mb-2">
+                <button type="button" onclick="openDetailModal(${item.id})" class="text-left hover:text-bcc-red transition-colors cursor-pointer">${escapeHtml(item.name)}</button>
+              </h3>
+              <p class="text-sm text-bcc-ink leading-relaxed mb-3">${escapeHtml(item.description)}</p>
+              <div class="space-y-1 text-xs text-bcc-muted border-t border-bcc-black/10 pt-2.5">
+                <div><strong class="text-bcc-black">When:</strong> ${escapeHtml(item.when)}</div>
+                <div><strong class="text-bcc-black">Where:</strong> ${escapeHtml(item.address)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-2 space-y-3">
+            <div class="bg-bcc-cream/65 border-l-2 border-bcc-red px-3 py-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-bcc-red block font-grotesque">Block Club Coverage</span>
+              <a href="${escapeAttr(item.storyUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-bcc-black hover:text-bcc-red underline leading-snug block">${escapeHtml(item.storyTitle)} -></a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-1">
+              <button type="button" onclick="toggleSave(${item.id})" class="px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider border border-bcc-black cursor-pointer transition-colors ${isSaved ? "bg-bcc-red text-white" : "bg-bcc-cream text-bcc-black hover:bg-bcc-black hover:text-white"}">
+                ${isSaved ? "✓ In Itinerary" : "+ Add Stop"}
+              </button>
+
+              <button type="button" onclick="addToCalendarPlaceholder(${item.id})" class="px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider border border-bcc-black bg-bcc-white text-bcc-black hover:bg-bcc-cream cursor-pointer transition-colors">+ Calendar</button>
+
+              <a href="${escapeAttr(item.website)}" target="_blank" rel="noopener noreferrer" class="ml-auto px-2.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider bg-bcc-black text-white hover:bg-bcc-red transition-colors">Website ↗</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildInFeedNewsletterBannerHtml() {
+      return `
+        <div class="my-8 bg-bcc-cream border-2 border-bcc-black p-6 sm:p-8 shadow-editorial">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+              <span class="inline-block px-2.5 py-0.5 bg-bcc-black text-bcc-white text-[10px] font-extrabold uppercase tracking-[0.15em] mb-2 font-grotesque">Stay In The Know</span>
+              <h3 class="font-grotesque text-2xl sm:text-3xl font-extrabold text-bcc-black leading-tight mb-2">Never miss a free neighborhood fest, museum day, or block party</h3>
+              <p class="text-sm text-bcc-muted leading-relaxed">Sign up for Block Club Chicago&apos;s free newsletters — written by reporters who live in the neighborhoods they cover.</p>
+            </div>
+            <div class="lg:col-span-5">
+              <form onsubmit="handleInlineBannerSubmit(event)" class="flex flex-col sm:flex-row gap-2">
+                <input type="email" required placeholder="Enter your email" class="flex-1 px-3.5 py-2.5 text-sm bg-bcc-white border-2 border-bcc-black text-bcc-black focus:outline-none focus:border-bcc-red" />
+                <button type="submit" class="px-4 py-2.5 bg-bcc-red text-white border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider hover:bg-bcc-red-hover cursor-pointer whitespace-nowrap">Subscribe Free</button>
+              </form>
+              <p class="inline-banner-msg hidden mt-2 text-xs font-bold text-bcc-green"></p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function focusItem(id, openPopupOnMap = false, scrollToMap = false) {
+      const item = SUMMER_ACTIVITIES.find((x) => x.id === id);
+      if (!item) return;
+      state.activeId = id;
+      highlightSidebarItem(id);
+      if (scrollToMap) document.getElementById("splitWorkspaceSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (map) {
+        map.flyTo([item.lat, item.lng], 14, { duration: 0.6 });
+        if (openPopupOnMap) {
+          const marker = markersByItemId.get(id);
+          if (marker) setTimeout(() => marker.openPopup(), 250);
+        }
+      }
+    }
+
+    function highlightSidebarItem(id) {
+      document.querySelectorAll("[id^='sidebar-item-']").forEach((el) => el.classList.remove("bg-bcc-cream"));
+      const target = document.getElementById(`sidebar-item-${id}`);
+      if (target) {
+        target.classList.add("bg-bcc-cream");
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function toggleSave(id) {
+      const item = SUMMER_ACTIVITIES.find((x) => x.id === id);
+      if (!item) return;
+      const idx = state.savedIds.indexOf(id);
+      if (idx !== -1) {
+        state.savedIds.splice(idx, 1);
+        showToast(`Removed "${item.name}" from itinerary`);
+      } else {
+        state.savedIds.push(id);
+        showToast(`Added "${item.name}" to itinerary`);
+      }
+      persistSaved();
+      renderAll();
+      if (!document.getElementById("bucketListDrawer").classList.contains("hidden")) renderBucketListDrawer();
+      const modal = document.getElementById("detailModal");
+      if (!modal.classList.contains("hidden") && Number(modal.dataset.activeId) === id) syncModalSaveButton(id);
+    }
+
+    function addToCalendarPlaceholder(id) {
+      const item = SUMMER_ACTIVITIES.find((x) => x.id === id);
+      if (item) showToast(`Calendar reminder noted for "${item.name}" (${item.when}) — placeholder action`);
+    }
+
+    function clearAllSaved() {
+      state.savedIds = [];
+      persistSaved();
+      renderAll();
+      renderBucketListDrawer();
+      showToast("Cleared itinerary stops");
+    }
+
+    function syncModalSaveButton(id) {
+      const btn = document.getElementById("modalSaveBtn");
+      const label = document.getElementById("modalSaveBtnText");
+      const isSaved = state.savedIds.includes(id);
+      btn.className = isSaved
+        ? "px-4 py-2.5 border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-colors bg-bcc-red text-white"
+        : "px-4 py-2.5 border-2 border-bcc-black text-xs font-extrabold uppercase tracking-wider cursor-pointer transition-colors bg-bcc-cream text-bcc-black hover:bg-bcc-black hover:text-white";
+      label.textContent = isSaved ? "✓ In My Itinerary" : "+ Add To Itinerary";
+    }
+
+    function openDetailModal(id) {
+      const item = SUMMER_ACTIVITIES.find((x) => x.id === id);
+      if (!item) return;
+      const modal = document.getElementById("detailModal");
+      modal.dataset.activeId = String(id);
+      const meta = CATEGORY_META[item.category] || { color: "#FF3B00" };
+      const badge = document.getElementById("modalCategoryBadge");
+      badge.textContent = item.category;
+      badge.style.backgroundColor = meta.color;
+      document.getElementById("modalNeighborhoodLabel").textContent = item.neighborhood;
+      document.getElementById("modalTitle").textContent = item.name;
+      document.getElementById("modalDescription").textContent = item.description;
+      document.getElementById("modalWhen").textContent = item.when;
+      document.getElementById("modalWhere").textContent = item.address;
+
+      const storyLink = document.getElementById("modalStoryLink");
+      storyLink.textContent = `${item.storyTitle} →`;
+      storyLink.href = item.storyUrl;
+      document.getElementById("modalWebsiteLink").href = item.website;
+
+      const imgWrap = document.getElementById("modalImageWrap");
+      if (item.image) {
+        imgWrap.classList.remove("hidden");
+        document.getElementById("modalImage").src = item.image;
+        document.getElementById("modalImage").alt = item.caption || item.name;
+        document.getElementById("modalCaption").textContent = item.caption || "";
+      } else {
+        imgWrap.classList.add("hidden");
+      }
+
+      syncModalSaveButton(id);
+      document.getElementById("modalSaveBtn").onclick = () => toggleSave(id);
+      document.getElementById("modalCalendarBtn").onclick = () => addToCalendarPlaceholder(id);
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function openBucketListDrawer() {
+      renderBucketListDrawer();
+      document.getElementById("bucketListDrawer").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeBucketListDrawer() {
+      document.getElementById("bucketListDrawer").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function openConversionModal(mode) {
+      const modal = document.getElementById("conversionModal");
+      const title = document.getElementById("conversionModalTitle");
+      const copy = document.getElementById("conversionModalCopy");
+      const submitBtn = document.getElementById("conversionSubmitBtn");
+      document.getElementById("conversionModalFeedback").classList.add("hidden");
+
+      if (mode === "newsletter") {
+        title.textContent = "Sign Up For Free Block Club Newsletters";
+        copy.textContent = "Get neighborhood dispatches, festival alerts, and local reporting delivered straight to your inbox.";
+        submitBtn.textContent = "Subscribe To Free Newsletters";
+      } else {
+        title.textContent = "Become A Block Club Chicago Member";
+        copy.textContent = "Block Club Chicago is an independent, reader-funded newsroom. Your membership keeps guides like this free for every Chicagoan.";
+        submitBtn.textContent = "Become A Member";
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeConversionModal() {
+      const modal = document.getElementById("conversionModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      document.querySelectorAll(".view-mode-btn").forEach((btn) => {
+        if (btn.dataset.view === mode) {
+          btn.classList.add("bg-bcc-black", "text-white");
+          btn.classList.remove("text-bcc-black", "hover:bg-bcc-cream");
+        } else {
+          btn.classList.remove("bg-bcc-black", "text-white");
+          btn.classList.add("text-bcc-black", "hover:bg-bcc-cream");
+        }
+      });
+
+      const splitSec = document.getElementById("splitWorkspaceSection");
+      const gridSec = document.getElementById("directory-grid-section");
+      const sidebarPane = document.getElementById("sidebarPane");
+      const mapPane = document.getElementById("mapPane");
+
+      if (mode === "split") {
+        splitSec.classList.remove("hidden");
+        gridSec.classList.remove("hidden");
+        sidebarPane.classList.remove("hidden");
+        mapPane.classList.remove("hidden");
+        sidebarPane.className = "lg:col-span-5 xl:col-span-4 border-b-2 lg:border-b-0 lg:border-r-2 border-bcc-black flex flex-col h-[540px] lg:h-[680px]";
+        mapPane.className = "lg:col-span-7 xl:col-span-8 relative h-[460px] sm:h-[540px] lg:h-[680px] bg-bcc-cream";
+      } else if (mode === "grid") {
+        splitSec.classList.add("hidden");
+        gridSec.classList.remove("hidden");
+      } else if (mode === "map") {
+        splitSec.classList.remove("hidden");
+        gridSec.classList.add("hidden");
+        sidebarPane.classList.add("hidden");
+        mapPane.classList.remove("hidden");
+        mapPane.className = "lg:col-span-12 relative h-[520px] sm:h-[640px] bg-bcc-cream";
+      }
+
+      if (map) setTimeout(() => map.invalidateSize(), 120);
+    }
+
+    function resetAllFilters() {
+      state.search = "";
+      state.neighborhood = "ALL";
+      state.timing = "ALL";
+      state.category = "ALL";
+      state.nearMeActive = false;
+
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      document.getElementById("neighborhoodSearchInput").value = "";
+      document.getElementById("clearNeighborhoodBtn").classList.add("hidden");
+      closeNeighborhoodDropdown();
+      document.getElementById("timingFilter").value = "ALL";
+
+      const nearBtn = document.getElementById("nearMeBtn");
+      nearBtn.classList.remove("bg-bcc-black", "text-white");
+      nearBtn.classList.add("bg-bcc-white", "text-bcc-black");
+      nearBtn.textContent = "★ Near Me";
+
+      populateCategoryPills();
+      renderAll();
+      if (map) map.setView([41.865, -87.655], 11);
+      showToast("Reset all filters");
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById("toastBanner");
+      toast.textContent = message;
+      toast.classList.remove("translate-y-20", "opacity-0", "pointer-events-none");
+      toast.classList.add("translate-y-0", "opacity-100");
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0", "pointer-events-none");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 2800);
+    }
+
+    function handleInlineBannerSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const input = form.querySelector("input[type='email']");
+      const msg = form.parentElement.querySelector(".inline-banner-msg");
+      if (msg && input) {
+        msg.textContent = `✓ Subscribed ${input.value} to Block Club Chicago's free newsletters!`;
+        msg.classList.remove("hidden");
+        input.value = "";
+      }
+    }
+
+    function renderAll() {
+      const filtered = getFilteredActivities();
+      document.getElementById("savedCountBadge").textContent = String(state.savedIds.length);
+      document.getElementById("resultsCountLabel").textContent = `Showing ${filtered.length} of ${SUMMER_ACTIVITIES.length}`;
+      renderSidebarList(filtered);
+      renderEditorialGrid(filtered);
+      renderMapMarkers(filtered);
+      renderRoutePolyline();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      if (!str) return "";
+      return String(str).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      populateNeighborhoodDropdown();
+      populateCategoryPills();
+      initMap();
+      renderAll();
+
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", state.search.length === 0);
+        renderAll();
+      });
+      clearSearchBtn.addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        clearSearchBtn.classList.add("hidden");
+        renderAll();
+      });
+
+      const hoodInput = document.getElementById("neighborhoodSearchInput");
+      const clearHoodBtn = document.getElementById("clearNeighborhoodBtn");
+      const toggleHoodBtn = document.getElementById("toggleNeighborhoodMenuBtn");
+      const hoodContainer = document.getElementById("neighborhoodDropdownContainer");
+
+      hoodInput.addEventListener("focus", () => openNeighborhoodDropdown());
+      hoodInput.addEventListener("input", (e) => {
+        const val = e.target.value;
+        clearHoodBtn.classList.toggle("hidden", val.length === 0 && state.neighborhood === "ALL");
+        if (val.trim() === "" && state.neighborhood !== "ALL") {
+          state.neighborhood = "ALL";
+          renderAll();
+        }
+        renderNeighborhoodDropdownOptions(val);
+        openNeighborhoodDropdown();
+      });
+      clearHoodBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        selectNeighborhoodFromDropdown("ALL");
+      });
+      toggleHoodBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const menu = document.getElementById("neighborhoodDropdownMenu");
+        if (menu.classList.contains("hidden")) {
+          renderNeighborhoodDropdownOptions("");
+          openNeighborhoodDropdown();
+          hoodInput.focus();
+        } else {
+          closeNeighborhoodDropdown();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if (hoodContainer && !hoodContainer.contains(e.target)) closeNeighborhoodDropdown();
+      });
+
+      document.getElementById("timingFilter").addEventListener("change", (e) => {
+        state.timing = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById("nearMeBtn").addEventListener("click", activateNearMe);
+      document.getElementById("generateSurpriseBtn").addEventListener("click", generateSurpriseItinerary);
+
+      document.getElementById("itineraryStartTime").addEventListener("change", (e) => {
+        state.startMinutes = Number(e.target.value);
+        renderBucketListDrawer();
+      });
+
+      document.getElementById("heroNewsletterForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById("heroEmailInput").value;
+        const statusEl = document.getElementById("heroNewsletterStatus");
+        statusEl.textContent = `✓ You're subscribed to weekly neighborhood guides with ${emailVal}!`;
+        statusEl.classList.remove("hidden");
+        document.getElementById("heroEmailInput").value = "";
+      });
+
+      document.getElementById("explainedSubscribeForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById("explainedEmailInput").value;
+        const statusEl = document.getElementById("explainedSubscribeStatus");
+        statusEl.textContent = `✓ Thanks, ${emailVal}! You're subscribed to Block Club Chicago & Chicago Explained.`;
+        statusEl.classList.remove("hidden");
+        document.getElementById("explainedEmailInput").value = "";
+      });
+
+      document.getElementById("conversionModalForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById("modalEmail").value;
+        const beatVal = document.getElementById("modalBeat").value;
+        const feedback = document.getElementById("conversionModalFeedback");
+        feedback.textContent = `✓ Thanks, ${emailVal}! We've noted your interest in ${beatVal} and Block Club Chicago.`;
+        feedback.classList.remove("hidden");
+        document.getElementById("modalEmail").value = "";
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeDetailModal();
+          closeBucketListDrawer();
+          closeConversionModal();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
